@@ -105,8 +105,20 @@ const editFeature = function(feature) {
  * @param feature
  */
 const deleteFeature = function(feature) {
+    const featureNamePrefix = getFeatureNamePrefix(feature);
+    const idInput = $(`input[name="${featureNamePrefix}[o:id]"]`);
     // Remove the corresponding feature inputs from the form.
-    $(`input[name^="${getFeatureNamePrefix(feature)}"]`).remove();
+    // An already saved feature keeps its identifier and is flagged, because the
+    // server deletes a feature only explicitly.
+    // The prefix is matched with opening bracket to avoid layer 10 matches 1.
+    $(`input[name^="${featureNamePrefix}["]`).not(idInput).remove();
+    if (idInput.length) {
+        idInput.after($('<input>', {
+            type: 'hidden',
+            name: featureNamePrefix + '[o:delete]',
+            value: '1'
+        }));
+    }
 }
 
 /**

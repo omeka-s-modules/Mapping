@@ -44,7 +44,7 @@ class MappingFeature extends AbstractEntity
      *     targetEntity="Omeka\Entity\Resource",
      * )
      * @JoinColumn(
-     *     name="media_id",
+     *     name="resource_id",
      *     referencedColumnName="id",
      *     nullable=true,
      *     onDelete="SET NULL"
