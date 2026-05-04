@@ -2,6 +2,7 @@
 $mapping = null;
 $disableClustering = null;
 $basemapProvider = null;
+$defaultZoom = null;
 
 $hasMapping = false;
 $hasFeatures = false;
@@ -30,10 +31,14 @@ if ($this->status()->isSiteRequest()) {
     $featurePopupContentUrl = $this->url('site/mapping', ['controller' => 'index', 'action' => 'get-feature-popup-content'], true);
     $disableClustering = $this->siteSetting('mapping_disable_clustering');
     $basemapProvider = $this->siteSetting('mapping_basemap_provider');
+    $defaultZoom = $this->siteSetting('mapping_item_default_zoom');
 } else {
     $featuresUrl = $this->url('admin/mapping', ['controller' => 'index', 'action' => 'get-features']);
     $featurePopupContentUrl = $this->url('admin/mapping', ['controller' => 'index', 'action' => 'get-feature-popup-content']);
     $basemapProvider = $this->fallbackSetting('mapping_basemap_provider', ['user', 'global']);
+}
+if ($defaultZoom === null || $defaultZoom === '') {
+    $defaultZoom = $this->setting('mapping_item_default_zoom');
 }
 
 $this->headLink()->appendStylesheet($this->assetUrl('vendor/leaflet/dist/leaflet.css', 'Mapping'));
@@ -58,6 +63,7 @@ $this->headScript()->appendFile($this->assetUrl('js/control.fit-bounds.js', 'Map
         data-mapping="<?php echo $this->escapeHtml(json_encode($mapping)); ?>"
         data-disable-clustering="<?php echo $disableClustering ? '1' : '0'; ?>"
         data-basemap-provider="<?php echo $this->escapeHtml($basemapProvider ?? ''); ?>"
+        data-default-zoom="<?php echo $this->escapeHtml((string) $defaultZoom); ?>"
         data-features-url="<?php echo $this->escapeHtml($featuresUrl); ?>"
         data-feature-popup-content-url="<?php echo $this->escapeHtml($featurePopupContentUrl); ?>"
         data-items-query="<?php echo $this->escapeHtml(json_encode($itemsQuery)); ?>"

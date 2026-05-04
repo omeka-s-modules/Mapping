@@ -4,8 +4,9 @@ L.Control.FitBounds = L.Control.extend({
         position: 'topleft'
     },
 
-    initialize: function (layerGroup) {
+    initialize: function (layerGroup, options) {
         this._layerGroup = layerGroup;
+        L.setOptions(this, options);
     },
 
     onAdd: function (map) {
@@ -31,7 +32,11 @@ L.Control.FitBounds = L.Control.extend({
     _fitBounds: function(e) {
         var bounds = this._layerGroup.getBounds();
         if (bounds.isValid()) {
-            this._map.fitBounds(bounds, {padding: [50, 50]});
+            const fitBoundsOptions = {padding: [50, 50]};
+            if (Number.isInteger(this.options.maxZoom)) {
+                fitBoundsOptions.maxZoom = this.options.maxZoom;
+            }
+            this._map.fitBounds(bounds, fitBoundsOptions);
         }
     },
 });
