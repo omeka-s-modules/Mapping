@@ -100,10 +100,14 @@ class ItemMapping extends AbstractResourceMapper
                     'o-module-mapping:geography-type' => $remoteFeature['o-module-mapping:geography-type'],
                     'o-module-mapping:geography-coordinates' => $remoteFeature['o-module-mapping:geography-coordinates'],
                     'o:label' => $remoteFeature['o:label'],
-                    'o:media' => null,
+                    'o:resource' => null,
                 ];
-                if (isset($remoteFeature['o:media']['o:id'])) {
-                    $localFeature['o:media'] = [
+                if (isset($remoteFeature['o:digital_object']['o:id'])) {
+                    $localFeature['o:resource'] = [
+                        'o:id' => $mappings->get('digital_objects', $remoteFeature['o:digital_object']['o:id']),
+                    ];
+                } elseif (isset($remoteFeature['o:media']['o:id'])) {
+                    $localFeature['o:resource'] = [
                         'o:id' => $mappings->get('media', $remoteFeature['o:media']['o:id']),
                     ];
                 }
@@ -118,10 +122,10 @@ class ItemMapping extends AbstractResourceMapper
                     'o-module-mapping:geography-type' => 'Point',
                     'o-module-mapping:geography-coordinates' => [$remoteMarker['o-module-mapping:lng'], $remoteMarker['o-module-mapping:lat']],
                     'o:label' => $remoteMarker['o-module-mapping:label'],
-                    'o:media' => null,
+                    'o:resource' => null,
                 ];
                 if (isset($remoteMarker['o:media']['o:id'])) {
-                    $localMarker['o:media'] = [
+                    $localMarker['o:resource'] = [
                         'o:id' => $mappings->get('media', $remoteMarker['o:media']['o:id']),
                     ];
                 }

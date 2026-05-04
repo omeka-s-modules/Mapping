@@ -627,11 +627,12 @@ class Module extends AbstractModule
         $mappingFeatures = [];
         foreach ($features as $feature) {
             $item = $feature->item();
+            $linked = $feature->linkedResource();
             $media = $feature->media();
             // Get the feature label.
             $label = $feature->label() ?? '';
-            if (0 === strlen($label) && $media) {
-                $label = $media->displayTitle();
+            if (0 === strlen($label) && $linked) {
+                $label = $linked->displayTitle();
             }
             if (0 === strlen($label)) {
                 $label = $item->displayTitle();
@@ -641,7 +642,11 @@ class Module extends AbstractModule
                 'label' => $label,
                 'itemId' => $item->id(),
                 'mediaId' => $media ? $media->id() : null,
-                'hasThumbnails' => $media ? $media->hasThumbnails() : null,
+                'resourceId' => $linked ? $linked->id() : null,
+                'resourceName' => $linked ? $linked->resourceName() : null,
+                'hasThumbnails' => $linked && method_exists($linked, 'hasThumbnails')
+                    ? $linked->hasThumbnails()
+                    : null,
                 'geoJSON' => json_decode(json_encode($feature->geography()), true),
             ];
         }
