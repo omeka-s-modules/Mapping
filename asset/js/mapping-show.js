@@ -33,7 +33,9 @@ const setView = function() {
     }
 };
 
+let featuresLoaded = false;
 const onFeaturesLoad = function() {
+    featuresLoaded = true;
     if (!map.mapping_map_interaction) {
         // Call setView only when there was no map interaction. This prevents the
         // map view from changing after a change has already been done.
@@ -55,7 +57,13 @@ MappingModule.loadFeaturesAsync(
 // Switching sections changes map dimensions, so make the necessary adjustments.
 $('#mapping-section').one('o:section-opened', function(e) {
     map.invalidateSize();
-    setView();
+    if (featuresLoaded) {
+        setView();
+    } else {
+        // The map was hidden, so the resize is not a user interaction: keep
+        // fitting the features when they are loaded.
+        map.mapping_map_interaction = false;
+    }
 });
 
 });
