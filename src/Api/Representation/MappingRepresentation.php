@@ -28,4 +28,20 @@ class MappingRepresentation extends AbstractEntityRepresentation
     {
         return $this->resource->getBounds();
     }
+
+    public function primaryMedia()
+    {
+        $item = $this->item();
+        if (!$item) {
+            return null;
+        }
+        $primary = $item->primaryMedia();
+        if ($primary) {
+            return $primary;
+        }
+        $eventManager = $this->getEventManager();
+        $args = $eventManager->prepareArgs(['resource' => $item, 'primary' => null]);
+        $eventManager->trigger('rep.resource.primary_media', $this, $args);
+        return $args['primary'];
+    }
 }
