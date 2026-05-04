@@ -60,7 +60,7 @@ if (isset($item)) {
 
 <div class="mapping-feature-popup-content template">
     <div><?php echo $this->translate('Feature label'); ?></div>
-    <input type="text" class="mapping-feature-popup-label" size="30">
+    <input type="text" class="mapping-feature-popup-label" size="30" aria-label="<?= $this->translate('Feature label') ?>">
     <div class="mapping-feature-popup-image"></div>
     <button class="mapping-feature-popup-image-select"><?php echo $this->translate('Select feature image'); ?></button>
 </div>
