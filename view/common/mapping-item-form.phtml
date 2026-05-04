@@ -46,7 +46,7 @@ if (isset($item)) {
                 value="<?php echo $this->escapeHtml($media->id()); ?>"
                 data-media-thumbnail-url="<?php echo $this->escapeHtml($media->thumbnailUrl('medium')); ?>"
                 data-media-title="<?php echo $this->escapeHtml($media->displayTitle()); ?>">
-            <img src="<?php echo $this->escapeHtml($media->thumbnailUrl('medium')); ?>"
+            <img loading="lazy" src="<?php echo $this->escapeHtml($media->thumbnailUrl('medium')); ?>"
                 title="<?php echo $this->escapeHtml($media->displayTitle()); ?>">
         </label>
         <?php endif; ?>
