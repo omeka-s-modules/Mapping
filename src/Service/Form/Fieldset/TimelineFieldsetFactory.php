@@ -1,7 +1,7 @@
 <?php
 namespace Mapping\Service\Form\Fieldset;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Mapping\Form\Fieldset\TimelineFieldset;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use Omeka\Module\Manager as ModuleManager;

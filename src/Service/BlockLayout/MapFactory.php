@@ -1,7 +1,7 @@
 <?php
 namespace Mapping\Service\BlockLayout;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Mapping\Site\BlockLayout\Map;
 use Mapping\Site\BlockLayout\MapGroups;
 use Mapping\Site\BlockLayout\MapQuery;

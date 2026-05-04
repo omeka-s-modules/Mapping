@@ -1,7 +1,7 @@
 <?php
 namespace mapping\Service\Delegator;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Laminas\ServiceManager\Factory\DelegatorFactoryInterface;
 use Mapping\Form\Element\CopyCoordinates;
 use Mapping\Form\Element\DefaultBounds;
