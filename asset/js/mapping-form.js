@@ -106,7 +106,8 @@ const editFeature = function(feature) {
  */
 const deleteFeature = function(feature) {
     // Remove the corresponding feature inputs from the form.
-    $(`input[name^="${getFeatureNamePrefix(feature)}"]`).remove();
+    // The bracket avoids to match layer 10 with prefix of layer 1.
+    $(`input[name^="${getFeatureNamePrefix(feature)}["]`).remove();
 }
 
 /**
