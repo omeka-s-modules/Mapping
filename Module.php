@@ -1,6 +1,12 @@
 <?php
 namespace Mapping;
 
+// Load the module dependencies when installed as a zip. With composer,
+// libraries are stored in omeka vendor/ and the module has none.
+if (file_exists(__DIR__ . '/vendor/autoload.php')) {
+    require_once __DIR__ . '/vendor/autoload.php';
+}
+
 use Composer\Semver\Comparator;
 use Doctrine\ORM\Events;
 use Mapping\Db\Event\Listener\DetachOrphanMappings;
@@ -14,7 +20,6 @@ use Omeka\Module\AbstractModule;
 use Omeka\Permissions\Acl;
 use Laminas\EventManager\Event;
 use Laminas\EventManager\SharedEventManagerInterface;
-use Laminas\ModuleManager\ModuleManager;
 use Laminas\Mvc\MvcEvent;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use LongitudeOne\Spatial\PHP\Types\Geography;
@@ -96,10 +101,6 @@ class Module extends AbstractModule
         'USGS' => 'USGS (detailed for the United States only)', // @translate
     ];
 
-    public function init(ModuleManager $moduleManager)
-    {
-        require_once sprintf('%s/vendor/autoload.php', __DIR__);
-    }
 
     public function getConfig()
     {
