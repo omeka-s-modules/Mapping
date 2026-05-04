@@ -146,45 +146,63 @@ abstract class AbstractMap extends AbstractBlockLayout
      * @return array
      */
     /**
-     * Get the ids of the items that can be set on the timeline, limited to 100.
+     * Get the ids of the items to set on the timeline, a sample of 100 by date.
      *
      * Only the items with a date value of a timeline property are kept, so the
-     * items without date are not read one by one.
+     * items without date are not read one by one. When there are more items,
+     * they are sorted by date and sampled at regular intervals, so the sample
+     * represents the whole period.
      */
     public function getTimelineItemIds(array $itemsQuery, array $dataTypeProperties): array
     {
+        // TimelineJS is not usable with too many events, and each event requires
+        // to read its item.
+        $maxEvents = 100;
+
         // The items without features are skipped early, and the edtf values
         // without start date (invalid or open) too.
         $tables = [
-            'numeric:timestamp' => ['numeric_data_types_timestamp', ''],
-            'numeric:interval' => ['numeric_data_types_interval', ''],
-            'edtf:date' => ['data_type_edtf', ' AND `t`.`value_min_date` <> ' . PHP_INT_MIN],
+            'numeric:timestamp' => ['numeric_data_types_timestamp', '`t`.`value`', ''],
+            'numeric:interval' => ['numeric_data_types_interval', '`t`.`value`', ''],
+            'edtf:date' => ['data_type_edtf', '`t`.`value_min_date`', ' AND `t`.`value_min_date` <> ' . PHP_INT_MIN],
         ];
-        $ids = [];
+        // Dates of the items, keyed by item id. The scales of the data types
+        // differ, so the dates are compared only inside the first property that
+        // dates an item.
+        $dates = [];
         foreach ($dataTypeProperties as $dataTypeProperty) {
             $parts = explode(':', $dataTypeProperty);
-            [$table, $condition] = $tables[$parts[0] . ':' . ($parts[1] ?? '')] ?? [null, ''];
+            [$table, $column, $condition] = $tables[$parts[0] . ':' . ($parts[1] ?? '')] ?? [null, null, ''];
             if ($table && !empty($parts[2])) {
-                $ids = array_merge($ids, $this->connection->fetchFirstColumn(
-                    "SELECT DISTINCT `t`.`resource_id` FROM `$table` `t` JOIN `mapping_feature` `f` ON `f`.`item_id` = `t`.`resource_id` WHERE `t`.`property_id` = ?$condition",
+                $dates += $this->connection->fetchAllKeyValue(
+                    "SELECT `t`.`resource_id`, MIN($column) FROM `$table` `t` JOIN `mapping_feature` `f` ON `f`.`item_id` = `t`.`resource_id` WHERE `t`.`property_id` = ?$condition GROUP BY `t`.`resource_id`",
                     [(int) $parts[2]]
-                ));
+                );
             }
         }
-        $ids = array_unique(array_map('intval', $ids));
         if (isset($itemsQuery['id'])) {
             $queryIds = is_array($itemsQuery['id']) ? $itemsQuery['id'] : explode(',', (string) $itemsQuery['id']);
-            $ids = array_intersect($ids, array_map('intval', $queryIds));
+            $dates = array_intersect_key($dates, array_flip(array_map('intval', $queryIds)));
         }
-        if (!$ids) {
+        if (!$dates) {
             return [];
         }
-        // TimelineJS is not usable with too many events, and each event requires
-        // to read its item.
-        $itemsQuery['id'] = array_values($ids);
+
+        // Keep the items visible on the site, then sample them by date.
+        $itemsQuery['id'] = array_keys($dates);
         $itemsQuery['has_features'] = true;
-        $itemsQuery['limit'] = 100;
-        return array_values($this->apiManager->search('items', $itemsQuery, ['returnScalar' => 'id'])->getContent());
+        $itemsQuery['limit'] = 100000;
+        $ids = array_values($this->apiManager->search('items', $itemsQuery, ['returnScalar' => 'id'])->getContent());
+        $total = count($ids);
+        if ($total <= $maxEvents) {
+            return $ids;
+        }
+        usort($ids, fn ($a, $b) => $dates[$a] <=> $dates[$b]);
+        $sample = [];
+        for ($i = 0; $i < $maxEvents; $i++) {
+            $sample[] = $ids[intdiv($i * ($total - 1), $maxEvents - 1)];
+        }
+        return $sample;
     }
 
     public function getTimelineEvent($itemId, array $dataTypeProperties, $view)
