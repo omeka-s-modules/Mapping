@@ -158,7 +158,7 @@ class Module extends AbstractModule
         $conn->exec("CREATE TABLE mapping_feature (id INT UNSIGNED AUTO_INCREMENT NOT NULL, item_id INT NOT NULL, media_id INT DEFAULT NULL, `label` VARCHAR(255) DEFAULT NULL, geography GEOMETRY NOT NULL COMMENT '(DC2Type:geography)', INDEX IDX_34879C46126F525E (item_id), INDEX IDX_34879C46EA9FDD75 (media_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;");
         $conn->exec("CREATE TABLE mapping (id INT AUTO_INCREMENT NOT NULL, item_id INT NOT NULL, bounds VARCHAR(255) DEFAULT NULL, UNIQUE INDEX UNIQ_49E62C8A126F525E (item_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;");
         $conn->exec("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46126F525E FOREIGN KEY (item_id) REFERENCES item (id) ON DELETE CASCADE;");
-        $conn->exec("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46EA9FDD75 FOREIGN KEY (media_id) REFERENCES media (id) ON DELETE SET NULL;");
+        $conn->exec("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46EA9FDD75 FOREIGN KEY (media_id) REFERENCES resource (id) ON DELETE SET NULL;");
         $conn->exec("ALTER TABLE mapping ADD CONSTRAINT FK_49E62C8A126F525E FOREIGN KEY (item_id) REFERENCES item (id) ON DELETE CASCADE;");
     }
 
@@ -181,6 +181,19 @@ class Module extends AbstractModule
         if (Comparator::lessThan($oldVersion, '2.1.0')) {
             $this->upgradeToV2_1($services);
         }
+        if (Comparator::lessThan($oldVersion, '2.5.0')) {
+            $this->upgradeToV2_5($services);
+        }
+    }
+
+    /**
+     * Upgrade to Mapping version 2.5: a feature may target any resource.
+     */
+    public function upgradeToV2_5(ServiceLocatorInterface $services)
+    {
+        $conn = $services->get('Omeka\Connection');
+        $conn->executeStatement('ALTER TABLE mapping_feature DROP FOREIGN KEY FK_34879C46EA9FDD75');
+        $conn->executeStatement('ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46EA9FDD75 FOREIGN KEY (media_id) REFERENCES resource (id) ON DELETE SET NULL');
     }
 
     /**
