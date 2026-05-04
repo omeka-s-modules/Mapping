@@ -91,7 +91,8 @@ class Map extends AbstractMap
 
         // Get all events for the items.
         $events = [];
-        if ($isTimeline && $timelineIsAvailable) {
+        if ($isTimeline && $timelineIsAvailable && $itemIds) {
+            $itemIds = $this->getTimelineItemIds($itemsQuery, $data['timeline']['data_type_properties']);
             foreach ($itemIds as $itemId) {
                 // Set the timeline event for this item.
                 $event = $this->getTimelineEvent($itemId, $data['timeline']['data_type_properties'], $view);

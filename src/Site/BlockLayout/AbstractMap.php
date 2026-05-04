@@ -20,6 +20,11 @@ abstract class AbstractMap extends AbstractBlockLayout
 
     protected $apiManager;
 
+    /**
+     * @var \Omeka\Api\Representation\PropertyRepresentation[]
+     */
+    protected $timelineProperties = [];
+
     public function prepareForm(PhpRenderer $view)
     {
         $view->headLink()->appendStylesheet($view->assetUrl('vendor/leaflet/dist/leaflet.css', 'Mapping'));
@@ -135,6 +140,46 @@ abstract class AbstractMap extends AbstractBlockLayout
      * @param array $dataTypeProperties
      * @return array
      */
+    /**
+     * Get the ids of the items that can be set on the timeline, limited to 100.
+     *
+     * Only the items with a numeric value of a timeline property are kept, so
+     * the items without date are not read one by one.
+     */
+    public function getTimelineItemIds(array $itemsQuery, array $dataTypeProperties): array
+    {
+        // The items without features are skipped early.
+        $tables = [
+            'numeric:timestamp' => ['numeric_data_types_timestamp', ''],
+            'numeric:interval' => ['numeric_data_types_interval', ''],
+        ];
+        $ids = [];
+        foreach ($dataTypeProperties as $dataTypeProperty) {
+            $parts = explode(':', $dataTypeProperty);
+            [$table, $condition] = $tables[$parts[0] . ':' . ($parts[1] ?? '')] ?? [null, ''];
+            if ($table && !empty($parts[2])) {
+                $ids = array_merge($ids, $this->connection->fetchFirstColumn(
+                    "SELECT DISTINCT `t`.`resource_id` FROM `$table` `t` JOIN `mapping_feature` `f` ON `f`.`item_id` = `t`.`resource_id` WHERE `t`.`property_id` = ?$condition",
+                    [(int) $parts[2]]
+                ));
+            }
+        }
+        $ids = array_unique(array_map('intval', $ids));
+        if (isset($itemsQuery['id'])) {
+            $queryIds = is_array($itemsQuery['id']) ? $itemsQuery['id'] : explode(',', (string) $itemsQuery['id']);
+            $ids = array_intersect($ids, array_map('intval', $queryIds));
+        }
+        if (!$ids) {
+            return [];
+        }
+        // TimelineJS is not usable with too many events, and each event requires
+        // to read its item.
+        $itemsQuery['id'] = array_values($ids);
+        $itemsQuery['has_features'] = true;
+        $itemsQuery['limit'] = 100;
+        return array_values($this->apiManager->search('items', $itemsQuery, ['returnScalar' => 'id'])->getContent());
+    }
+
     public function getTimelineEvent($itemId, array $dataTypeProperties, $view)
     {
         $query = [
@@ -151,9 +196,15 @@ abstract class AbstractMap extends AbstractBlockLayout
         $value = null;
         foreach ($dataTypeProperties as $dataTypeProperty) {
             $dataTypeProperty = explode(':', $dataTypeProperty);
-            try {
-                $property = $view->api()->read('properties', $dataTypeProperty[2])->getContent();
-            } catch (NotFoundException $e) {
+            if (!array_key_exists($dataTypeProperty[2], $this->timelineProperties)) {
+                try {
+                    $this->timelineProperties[$dataTypeProperty[2]] = $view->api()->read('properties', $dataTypeProperty[2])->getContent();
+                } catch (NotFoundException $e) {
+                    $this->timelineProperties[$dataTypeProperty[2]] = null;
+                }
+            }
+            $property = $this->timelineProperties[$dataTypeProperty[2]];
+            if (!$property) {
                 // Invalid property.
                 continue;
             }

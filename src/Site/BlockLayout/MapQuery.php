@@ -65,10 +65,10 @@ class MapQuery extends AbstractMap
         // Get all events for the items.
         $events = [];
         if ($isTimeline && $timelineIsAvailable) {
-            $itemsQuery['site_id'] = $block->page()->site()->id();
-            $itemsQuery['has_features'] = true;
-            $itemsQuery['limit'] = 100000;
-            $itemIds = $this->apiManager->search('items', $itemsQuery, ['returnScalar' => 'id'])->getContent();
+            $itemIds = $this->getTimelineItemIds(
+                $itemsQuery + ['site_id' => $block->page()->site()->id()],
+                $data['timeline']['data_type_properties']
+            );
             foreach ($itemIds as $itemId) {
                 // Set the timeline event for this item.
                 $event = $this->getTimelineEvent($itemId, $data['timeline']['data_type_properties'], $view);
