@@ -97,7 +97,8 @@ const MappingModule = {
             features_query: featuresQuery,
         };
         // Get features from the server, one page at a time.
-        $.get(getFeaturesUrl, getFeaturesQuery)
+        // Use POST to avoid 414 URI Too Long with many IDs.
+        $.post(getFeaturesUrl, getFeaturesQuery)
             .done(function(featuresData) {
                 if (!featuresData.length) {
                     // This page returned no features. Stop recursion.
