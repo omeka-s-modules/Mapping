@@ -8,6 +8,11 @@
   margin: 1rem 0;
 }
 
+.section-nav {
+  height: initial;
+  min-height: 42px;
+}
+
 #mapping-map + .pagination  {
   margin: 1rem auto;
   width: 100%;
