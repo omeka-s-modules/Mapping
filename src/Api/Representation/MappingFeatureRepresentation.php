@@ -14,8 +14,8 @@ class MappingFeatureRepresentation extends AbstractEntityRepresentation
     {
         $media = $this->media();
         return [
-            'o:item' => $this->item()->getReference(),
-            'o:media' => $media ? $media->getReference() : null,
+            'o:item' => $this->item()->getReference()->jsonSerialize(),
+            'o:media' => $media ? $media->getReference()->jsonSerialize() : null,
             'o:label' => $this->label(),
             'o-module-mapping:geography-type' => $this->geographyType(),
             'o-module-mapping:geography-coordinates' => $this->geographyCoordinates(),
