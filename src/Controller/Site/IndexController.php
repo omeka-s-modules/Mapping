@@ -34,8 +34,13 @@ class IndexController extends AbstractActionController
 
     public function getFeaturesAction()
     {
-        $itemsQuery = json_decode($this->params()->fromQuery('items_query'), true);
-        $itemsQuery['site_id'] = $this->currentSite()->id();
+        $params = $this->params();
+        $itemsQuery = json_decode($params->fromQuery('items_query'), true);
+        // The page of an item may be displayed in a site that does not contain
+        // it (ark, identifier), so the site is not checked for explicit items.
+        if (empty($itemsQuery['id'])) {
+            $itemsQuery['site_id'] = $this->currentSite()->id();
+        }
         $itemsQuery['has_features'] = true;
         $itemsQuery['limit'] = 100000;
         $itemIds = $this->api()->search('items', $itemsQuery, ['returnScalar' => 'id'])->getContent();
