@@ -151,7 +151,7 @@ class MapGroups extends AbstractMap
                 // The ST_COLLECT function must exist.
                 $this->connection->executeQuery('SELECT ST_COLLECT(null)');
                 $this->isSupported = true;
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 $this->isSupported = false;
             }
         }
