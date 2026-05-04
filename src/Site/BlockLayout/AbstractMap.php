@@ -4,6 +4,7 @@ namespace Mapping\Site\BlockLayout;
 use Composer\Semver\Comparator;
 use Doctrine\DBAL\Connection;
 use Laminas\View\Renderer\PhpRenderer;
+use Mapping\Form\Fieldset\TimelineFieldset;
 use Mapping\Module;
 use NumericDataTypes\DataType\Timestamp;
 use Omeka\Api\Exception\NotFoundException;
@@ -76,13 +77,17 @@ abstract class AbstractMap extends AbstractBlockLayout
     public function timelineIsAvailable()
     {
         // Available when the NumericDataTypes module is active and the version
-        // >= 1.1.0 (when it introduced interval data type).
+        // >= 1.1.0 (when it introduced interval data type), or when the module
+        // DataTypeEdtf is active.
         $module = $this->moduleManager->getModule('NumericDataTypes');
-        return (
-            $module
+        if ($module
             && ModuleManager::STATE_ACTIVE === $module->getState()
             && Comparator::greaterThanOrEqualTo($module->getDb('version'), '1.1.0')
-        );
+        ) {
+            return true;
+        }
+        $module = $this->moduleManager->getModule('DataTypeEdtf');
+        return $module && ModuleManager::STATE_ACTIVE === $module->getState();
     }
 
     /**
@@ -143,15 +148,17 @@ abstract class AbstractMap extends AbstractBlockLayout
     /**
      * Get the ids of the items that can be set on the timeline, limited to 100.
      *
-     * Only the items with a numeric value of a timeline property are kept, so
-     * the items without date are not read one by one.
+     * Only the items with a date value of a timeline property are kept, so the
+     * items without date are not read one by one.
      */
     public function getTimelineItemIds(array $itemsQuery, array $dataTypeProperties): array
     {
-        // The items without features are skipped early.
+        // The items without features are skipped early, and the edtf values
+        // without start date (invalid or open) too.
         $tables = [
             'numeric:timestamp' => ['numeric_data_types_timestamp', ''],
             'numeric:interval' => ['numeric_data_types_interval', ''],
+            'edtf:date' => ['data_type_edtf', ' AND `t`.`value_min_date` <> ' . PHP_INT_MIN],
         ];
         $ids = [];
         foreach ($dataTypeProperties as $dataTypeProperty) {
@@ -208,7 +215,10 @@ abstract class AbstractMap extends AbstractBlockLayout
                 // Invalid property.
                 continue;
             }
-            $dataType = sprintf('%s:%s', $dataTypeProperty[0], $dataTypeProperty[1]);
+            $dataType = TimelineFieldset::TIMELINE_DATA_TYPES[$dataTypeProperty[0] . ':' . $dataTypeProperty[1]] ?? null;
+            if (!$dataType) {
+                continue;
+            }
             $value = $item->value($property->term(), ['type' => $dataType]);
             if ($value) {
                 // Set only the first matching numeric value.
@@ -243,7 +253,14 @@ abstract class AbstractMap extends AbstractBlockLayout
         }
 
         // Set the start and end "date" objects.
-        if ('numeric:timestamp' === $dataType) {
+        if ('edtf' === $dataType) {
+            $dates = $this->getEdtfTimelineDates($item->id(), $property->id());
+            if (!$dates) {
+                return;
+            }
+            $event += $dates;
+            $event['display_date'] = trim(strip_tags($value->asHtml()));
+        } elseif ('numeric:timestamp' === $dataType) {
             $dateTime = Timestamp::getDateTimeFromValue($value->value());
             $event['start_date'] = [
                 'year' => $dateTime['year'],
@@ -283,6 +300,36 @@ abstract class AbstractMap extends AbstractBlockLayout
             );
         }
         return $event;
+    }
+
+    /**
+     * Get the timeline start and end dates of the first edtf value of an item.
+     *
+     * The dates are the bounds indexed by the module DataTypeEdtf, packed as
+     * (year + offset) * 10000 + month * 100 + day.
+     */
+    protected function getEdtfTimelineDates(int $itemId, int $propertyId): ?array
+    {
+        $row = $this->connection->fetchAssociative(
+            'SELECT `value_min_date`, `value_max_date` FROM `data_type_edtf` WHERE `resource_id` = ? AND `property_id` = ? AND `value_min_date` <> ' . PHP_INT_MIN . ' ORDER BY `id` LIMIT 1',
+            [$itemId, $propertyId]
+        );
+        if (!$row) {
+            return null;
+        }
+        $unpack = function ($packed): array {
+            $packed = (int) $packed;
+            return [
+                'year' => intdiv($packed, 10000) - \DataTypeEdtf\DataType\Edtf::YEAR_OFFSET,
+                'month' => intdiv($packed % 10000, 100),
+                'day' => $packed % 100,
+            ];
+        };
+        $dates = ['start_date' => $unpack($row['value_min_date'])];
+        if ((int) $row['value_max_date'] !== PHP_INT_MAX) {
+            $dates['end_date'] = $unpack($row['value_max_date']);
+        }
+        return $dates;
     }
 
     public function setFormElementManager($formElementManager)

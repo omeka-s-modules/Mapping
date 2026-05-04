@@ -2,12 +2,26 @@
 namespace Mapping\Form\Fieldset;
 
 use Laminas\Form\Fieldset;
-use NumericDataTypes\Form\Element\NumericPropertySelect;
 use Omeka\Stdlib\HtmlPurifier;
 
 class TimelineFieldset extends Fieldset
 {
+    /**
+     * Data types that can populate the timeline, keyed by the prefix of the
+     * stored "data_type_properties" ("namespace:type").
+     */
+    const TIMELINE_DATA_TYPES = [
+        'numeric:timestamp' => 'numeric:timestamp',
+        'numeric:interval' => 'numeric:interval',
+        'edtf:date' => 'edtf',
+    ];
+
     protected $htmlPurifier;
+
+    /**
+     * @var array Value options of the timeline property, grouped by data type.
+     */
+    protected $timelinePropertyOptions = [];
 
     public function init()
     {
@@ -82,16 +96,15 @@ class TimelineFieldset extends Fieldset
                 ],
             ],
         ]);
-        if (class_exists(NumericPropertySelect::class)) {
+        if ($this->timelinePropertyOptions) {
             $this->add([
-                'type' => NumericPropertySelect::class,
+                'type' => 'select',
                 'name' => 'o:block[__blockIndex__][o:data][timeline][data_type_properties]',
                 'options' => [
                     'label' => 'Property', // @translate
-                    'info' => 'Select the timestamp or interval property to use when populating the timeline.', // @translate
+                    'info' => 'Select the timestamp, interval or EDTF property to use when populating the timeline.', // @translate
                     'empty_option' => '',
-                    'numeric_data_type' => ['timestamp', 'interval'],
-                    'numeric_data_type_disambiguate' => true,
+                    'value_options' => $this->timelinePropertyOptions,
                 ],
                 'attributes' => [
                     'class' => 'chosen-select',
@@ -145,8 +158,7 @@ class TimelineFieldset extends Fieldset
                         $dataTypeProperty = explode(':', $dataTypeProperty);
                         if (3 === count($dataTypeProperty)) {
                             [$namespace, $type, $propertyId] = $dataTypeProperty;
-                            if ('numeric' === $namespace
-                                && in_array($type, ['timestamp', 'interval'])
+                            if (isset(self::TIMELINE_DATA_TYPES[$namespace . ':' . $type])
                                 && is_numeric($propertyId)
                             ) {
                                 $data['timeline']['data_type_properties'][] = sprintf('%s:%s:%s', $namespace, $type, $propertyId);
@@ -158,6 +170,12 @@ class TimelineFieldset extends Fieldset
         }
 
         return $data;
+    }
+
+    public function setTimelinePropertyOptions(array $timelinePropertyOptions): self
+    {
+        $this->timelinePropertyOptions = $timelinePropertyOptions;
+        return $this;
     }
 
     public function setHtmlPurifier(HtmlPurifier $htmlPurifier)
