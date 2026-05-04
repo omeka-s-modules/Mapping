@@ -186,7 +186,7 @@ class MapGroups extends AbstractMap
             $resourceClassId ? 'AND resource.resource_class_id = ?' : ''
         );
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
@@ -234,7 +234,7 @@ class MapGroups extends AbstractMap
             $itemSetId ? 'AND item_item_set.item_set_id = ?' : '',
         );
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
@@ -293,7 +293,7 @@ class MapGroups extends AbstractMap
             $resourceClassId ? 'AND resource.resource_class_id = ?' : ''
         );
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
@@ -368,7 +368,7 @@ class MapGroups extends AbstractMap
         }
         $sql = implode(' UNION ', $unions);
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
@@ -436,7 +436,7 @@ class MapGroups extends AbstractMap
             $resourceClassId ? 'AND resource.resource_class_id = ?' : ''
         );
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
@@ -501,7 +501,7 @@ class MapGroups extends AbstractMap
             $resourceClassId ? 'AND resource.resource_class_id = ?' : ''
         );
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
