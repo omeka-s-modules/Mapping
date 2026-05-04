@@ -94,7 +94,7 @@ abstract class AbstractMap extends AbstractBlockLayout
      * Get timeline options.
      *
      * @see https://timeline.knightlab.com/docs/options.html
-     * @param srray $data
+     * @param array $data
      * @return array
      */
     public function getTimelineOptions(array $data)
