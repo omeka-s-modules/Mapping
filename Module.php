@@ -798,6 +798,9 @@ class Module extends AbstractModule
     public function addUserSettings(Event $event)
     {
         $form = $event->getTarget();
+        // The form may have no user, for example on the public registration.
+        $userId = $form->getOption('user_id');
+        $userSetting = fn (string $name) => $userId ? $form->getUserSettings()->get($name, null, $userId) : null;
         $globalSettings = $this->getServiceLocator()->get('Omeka\Settings');
 
         $globalBasemap = $globalSettings->get('mapping_basemap_provider');
@@ -824,7 +827,7 @@ class Module extends AbstractModule
             ],
             'attributes' => [
                 'id' => 'mapping-basemap-provider',
-                'value' => $form->getUserSettings()->get('mapping_basemap_provider'),
+                'value' => $userSetting('mapping_basemap_provider'),
             ],
         ]);
         $form->get('user-settings')->add([
@@ -840,7 +843,7 @@ class Module extends AbstractModule
             ],
             'attributes' => [
                 'id' => 'mapping-min-zoom',
-                'value' => $form->getUserSettings()->get('mapping_min_zoom'),
+                'value' => $userSetting('mapping_min_zoom'),
                 'min' => '0',
                 'step' => '1',
                 'placeholder' => '0',
@@ -859,7 +862,7 @@ class Module extends AbstractModule
             ],
             'attributes' => [
                 'id' => 'mapping-max-zoom',
-                'value' => $form->getUserSettings()->get('mapping_max_zoom'),
+                'value' => $userSetting('mapping_max_zoom'),
                 'min' => '0',
                 'step' => '1',
                 'placeholder' => '19',
@@ -877,7 +880,7 @@ class Module extends AbstractModule
                 'basemap_select' => '#mapping-basemap-provider',
             ],
             'attributes' => [
-                'value' => $form->getUserSettings()->get('mapping_default_bounds'),
+                'value' => $userSetting('mapping_default_bounds'),
             ],
         ]);
     }
