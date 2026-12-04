@@ -12,7 +12,11 @@ document.addEventListener('DOMContentLoaded', function(event) {
             zoom: 2
         });
         const featureGroup = L.markerClusterGroup();
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        // OpenStreetMap blocks tile requests without a Referer, which a site's
+        // Referrer-Policy header can withhold.
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            referrerPolicy: 'strict-origin-when-cross-origin'
+        }).addTo(map);
         map.scrollWheelZoom.disable()
         map.on('click', function() {
             if (!map.scrollWheelZoom.enabled()) {

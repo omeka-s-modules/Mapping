@@ -58,6 +58,10 @@ const MappingBasemap = {
         // ask for tile zoom -1, which doesn't exist. With a minimum of 1, map
         // zoom 0 is drawn from tile zoom 0, scaled down.
         'MapBox': {minZoom: 1},
+        // OpenStreetMap serves an "Access blocked" tile to requests without a
+        // Referer, which a site's Referrer-Policy header can withhold. This
+        // policy, the browsers' default, sends only the site's origin.
+        'OpenStreetMap': {referrerPolicy: 'strict-origin-when-cross-origin'},
         // The tile server supports https. The BKG terms of use require a
         // source reference with the year the data was retrieved, which for
         // live tiles is the current year.

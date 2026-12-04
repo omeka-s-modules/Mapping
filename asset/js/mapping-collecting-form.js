@@ -13,8 +13,11 @@ $(document).ready(function() {
         });
         var marker;
 
-        L.tileLayer('https://{s}.tile.osm.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; <a href="http://osm.org/copyright">OpenStreetMap</a>'
+        // OpenStreetMap blocks tile requests without a Referer, which a site's
+        // Referrer-Policy header can withhold.
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="http://osm.org/copyright">OpenStreetMap</a>',
+            referrerPolicy: 'strict-origin-when-cross-origin'
         }).addTo(map);
         map.setView([20, 0], 2);
 
