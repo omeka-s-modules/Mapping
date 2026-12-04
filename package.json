@@ -16,7 +16,7 @@
     "@allmaps/leaflet": "1.0.0-beta.40",
     "leaflet": "^1.9.3",
     "leaflet-draw": "^1.0.4",
-    "leaflet-geosearch": "^3.7.0",
+    "leaflet-geosearch": "^5.4.0",
     "leaflet-groupedlayercontrol": "^0.6.1",
     "leaflet-providers": "^4.0.0",
     "Leaflet.Deflate": "^2.1.0",
