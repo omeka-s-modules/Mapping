@@ -142,6 +142,8 @@ return [
     'js_translate_strings' => [
         'Select a group', // @translate
         'Return to groups', // @translate
+        'Type a place, then press Enter', // @translate
+        'No places found', // @translate
     ],
     'translator' => [
         'translation_file_patterns' => [

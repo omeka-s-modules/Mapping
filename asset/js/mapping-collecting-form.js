@@ -20,6 +20,11 @@ $(document).ready(function() {
 
         map.addControl(new window.GeoSearch.GeoSearchControl({
             provider: new window.GeoSearch.OpenStreetMapProvider,
+            // The public Nominatim server doesn't allow search as you type.
+            autoComplete: false,
+            showResultListOnSubmit: true,
+            searchLabel: Omeka.jsTranslate('Type a place, then press Enter'),
+            notFoundMessage: Omeka.jsTranslate('No places found'),
             showMarker: false,
         }));
 
