@@ -4,16 +4,16 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# Rubén Alcaraz Martínez <rubenalcarazmartinez@gmail.com>, 2025
+# Rubén Alcaraz Martínez <rubenalcarazmartinez@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 10:45-0500\n"
+"POT-Creation-Date: 2026-12-10 11:20-0500\n"
 "PO-Revision-Date: 2017-09-14 20:15+0000\n"
-"Last-Translator: Rubén Alcaraz Martínez <rubenalcarazmartinez@gmail.com>, 2025\n"
+"Last-Translator: Rubén Alcaraz Martínez <rubenalcarazmartinez@gmail.com>, 2026\n"
 "Language-Team: Catalan (Spain) (https://app.transifex.com/omeka/teams/14184/ca_ES/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -56,15 +56,13 @@ msgstr "Etiqueta del marcador"
 #: src/Site/BlockLayout/MapGroups.php:78
 #, php-format
 msgid ""
-"This block requires MySQL 8.0.24+ or MariaDB 11.7+. Your database version is"
-" %s."
+"This block requires MySQL 8.0.24+ or MariaDB 12.0.1+. Your database version "
+"is %s."
 msgstr ""
-"Aquest bloc requereix MySQL 8.0.24+ o MariaDB 11.7+. La versió de la vostra "
-"base de dades és %s."
 
 #: src/View/Helper/FormDefaultBounds.php:32
 msgid "Default bounds"
-msgstr ""
+msgstr "Límits predeterminats"
 
 #: view/common/advanced-search/mapping-item-feature-presence.phtml:3
 msgid "Search by map feature presence"
@@ -133,7 +131,7 @@ msgstr ""
 
 #: view/common/block-layout/mapping-block-form/default-view.phtml:8
 msgid "Set default map view"
-msgstr ""
+msgstr "Estableix la vista predeterminada del mapa"
 
 #: view/common/block-layout/mapping-block-form/groups.phtml:1
 msgid "Groups"
@@ -181,7 +179,7 @@ msgstr "Límits predeterminats (sw_lng,sw_lat,ne_lng,ne_lat)"
 
 #: view/common/mapping-item-form.phtml:30
 msgid "Edit item map features"
-msgstr ""
+msgstr "Edita els elements del mapa de l'ítem"
 
 #: view/common/mapping-item-form.phtml:39
 msgid "Close Me"
@@ -193,7 +191,7 @@ msgstr "Imatge destacada"
 
 #: view/common/mapping-item-form.phtml:41
 msgid "No Image"
-msgstr ""
+msgstr "Sense imatge"
 
 #: view/common/mapping-item-form.phtml:62
 msgid "Feature label"
@@ -268,6 +266,14 @@ msgid ""
 "consider Esri.NatGeoWorldMap or OpenTopoMap, which have higher contrast "
 "between map features."
 msgstr ""
+"Seleccioneu el proveïdor del mapa base. El proveïdor predeterminat és "
+"OpenStreetMap.Mapnik. Aquests proveïdors ofereixen els seus serveis tal com "
+"són, sense cap garantia de disponibilitat ni de velocitat. Els mapes base "
+"que requereixen una clau o un token utilitzen les credencials establertes a "
+"la configuració global i mostren OpenStreetMap fins que no s'hagin "
+"configurat. Per facilitar la consulta del mapa a les persones amb baixa "
+"visió, considereu utilitzar Esri.NatGeoWorldMap o OpenTopoMap, que ofereixen"
+" un contrast més elevat entre els elements del mapa."
 
 #: src/Form/Fieldset/DefaultViewFieldset.php:28 Module.php:734 Module.php:835
 msgid "Minimum zoom level"
@@ -391,15 +397,15 @@ msgstr ""
 
 #: src/Form/Fieldset/TimelineFieldset.php:64
 msgid "Timeline theme"
-msgstr ""
+msgstr "Tema visual de Timeline"
 
 #: src/Form/Fieldset/TimelineFieldset.php:65
 msgid "Select the TimelineJS theme."
-msgstr ""
+msgstr "Seleccioneu el tema visual de TimelineJS."
 
 #: src/Form/Fieldset/TimelineFieldset.php:68
 msgid "Contrast"
-msgstr ""
+msgstr "Contrast"
 
 #: src/Form/Fieldset/TimelineFieldset.php:77
 msgid "Timeline navigation position"
@@ -457,7 +463,7 @@ msgstr "Web Map Service (WMS)"
 
 #: src/Form/Fieldset/OverlaysFieldset.php:32
 msgid "Web Map Tile Service (WMTS)"
-msgstr ""
+msgstr "Web Map Tile Service (WMTS)"
 
 #: src/Form/Fieldset/OverlaysFieldset.php:33
 msgid "IIIF Georeference Annotation"
@@ -527,19 +533,19 @@ msgstr ""
 
 #: src/Form/Fieldset/OverlaysFieldset.php:188
 msgid "Layer"
-msgstr ""
+msgstr "Capa"
 
 #: src/Form/Fieldset/OverlaysFieldset.php:198
 msgid "Tile matrix set"
-msgstr ""
+msgstr "Conjunt de matrius de tessel·les"
 
 #: src/Form/Fieldset/OverlaysFieldset.php:208
 msgid "Style"
-msgstr ""
+msgstr "Estil"
 
 #: src/Form/Fieldset/OverlaysFieldset.php:209
 msgid "The WMTS style. Defaults to \"default\"."
-msgstr ""
+msgstr "L'estil WMTS. El valor predeterminat és \"default\""
 
 #: src/Form/Fieldset/GroupsFieldset.php:10
 #: src/Form/Fieldset/GroupsFieldset.php:84
@@ -598,6 +604,13 @@ msgid ""
 "that matches any part of the property value.</li><li>\"Is resource with "
 "ID\": enter the resource ID (item, item set, media).</li></ul>"
 msgstr ""
+"<p>Introduïu els valors, separats per salts de línia. El format de cada "
+"valor depèn del tipus de consulta: </p><ul><li>\"És exactament\": introduïu "
+"un valor que coincideixi exactament amb el valor de la "
+"propietat.</li><li>\"Conté\": introduïu un valor que coincideixi amb "
+"qualsevol part del valor de la propietat.</li><li>\"És un recurs amb ID\": "
+"introduïu l'identificador del recurs (element, conjunt d'elements o fitxer "
+"multimèdia).</li></ul>"
 
 #: src/Form/Element/UpdateFeatures.php:27
 msgid "[Remove label]"
@@ -678,35 +691,43 @@ msgstr "[Proveïdor per defecte]"
 
 #: config/module.config.php:143
 msgid "Select a group"
-msgstr ""
+msgstr "Selecciona un grup"
 
 #: config/module.config.php:144
 msgid "Return to groups"
 msgstr "Torna als grups"
 
+#: config/module.config.php:145
+msgid "Type a place, then press Enter"
+msgstr ""
+
+#: config/module.config.php:146
+msgid "No places found"
+msgstr ""
+
 #: Module.php:91
 msgid "CARTO (requires an API key)"
-msgstr ""
+msgstr "CARTO (requereix una clau API)"
 
 #: Module.php:92
 msgid "Géoportail (detailed for France only)"
-msgstr ""
+msgstr "Géoportail (detallat només per a França)"
 
 #: Module.php:93
 msgid "Mapbox (requires an access token)"
-msgstr ""
+msgstr "Mapbox (requereix un token d'accés)"
 
 #: Module.php:94
 msgid "Stamen (requires a Stadia account)"
-msgstr ""
+msgstr "Stamen (requereix un compte d'Stadia)"
 
 #: Module.php:95
 msgid "TopPlusOpen (detailed for Europe only)"
-msgstr ""
+msgstr "TopPlusOpen (detallat només per a Europe)"
 
 #: Module.php:96
 msgid "USGS (detailed for the United States only)"
-msgstr ""
+msgstr "USGS (detallat només per als Estats Units)"
 
 #: Module.php:416
 msgid "Delete features"
@@ -730,10 +751,18 @@ msgid ""
 "consider Esri.NatGeoWorldMap or OpenTopoMap, which have higher contrast "
 "between map features."
 msgstr ""
+"Seleccioneu el proveïdor del mapa base. El proveïdor predeterminat és "
+"OpenStreetMap.Mapnik. Aquests proveïdors ofereixen els seus serveis tal com "
+"són, sense cap garantia de disponibilitat ni de velocitat. Per utilitzar "
+"Stamen, cal registrar el domini d'aquesta instal·lació en un compte de "
+"Stadia a %s; un únic registre és suficient per a tots els llocs web. Per "
+"facilitar la consulta del mapa a les persones amb baixa visió, considereu "
+"utilitzar Esri.NatGeoWorldMap o OpenTopoMap, que ofereixen un contrast més "
+"elevat entre els elements del mapa."
 
 #: Module.php:698
 msgid "Carto API key"
-msgstr ""
+msgstr "Clau API de Carto"
 
 #: Module.php:700
 #, php-format
@@ -742,10 +771,14 @@ msgid ""
 "OpenStreetMap instead. Applies to every site in this installation, and is "
 "visible to anyone who views a map. Get a key at %s."
 msgstr ""
+"Sense una clau, Carto afegeix una marca d'aigua a cada tessel·la del mapa i,"
+" per tant, es mostra OpenStreetMap en lloc dels mapes base de Carto. Aquesta"
+" configuració s'aplica a tots els llocs web de la instal·lació i la clau és "
+"visible per a qualsevol persona que consulti un mapa. Obteniu una clau a %s."
 
 #: Module.php:716
 msgid "Mapbox access token"
-msgstr ""
+msgstr "Token d'accés de Mapbox"
 
 #: Module.php:718
 #, php-format
@@ -755,12 +788,19 @@ msgid ""
 "every site in this installation, and is visible to anyone who views a map. "
 "Get a token at %s."
 msgstr ""
+"Sense un token, Mapbox no proporciona les tessel·les del mapa i, per tant, "
+"es mostra OpenStreetMap en lloc del mapa base de Mapbox. L'ús es factura al "
+"compte associat al token. Aquesta configuració s'aplica a tots els llocs web"
+" de la instal·lació i el token és visible per a qualsevol persona que "
+"consulti un mapa. Obteniu un token a %s."
 
 #: Module.php:767
 msgid ""
 "Set the default bounds of the map by navigating to the desired view and "
 "clicking \"Set the current view as the default view\"."
 msgstr ""
+"Establiu els límits predeterminats del mapa navegant fins a la vista "
+"desitjada i fent clic a \"Estableix la vista actual com a predeterminada\""
 
 #: Module.php:819
 #, php-format
@@ -772,10 +812,18 @@ msgid ""
 "low vision, consider Esri.NatGeoWorldMap or OpenTopoMap, which have higher "
 "contrast between map features."
 msgstr ""
+"Seleccioneu el proveïdor del mapa base. Deixeu aquest camp en blanc per "
+"utilitzar la configuració global (%s). Aquests proveïdors ofereixen els seus"
+" serveis tal com són, sense cap garantia de disponibilitat ni de velocitat. "
+"Els mapes base que requereixen una clau o un token utilitzen les credencials"
+" establertes a la configuració global i mostren OpenStreetMap fins que no "
+"s'hagin configurat. Per facilitar la consulta del mapa a les persones amb "
+"baixa visió, considereu utilitzar Esri.NatGeoWorldMap o OpenTopoMap, que "
+"ofereixen un contrast més elevat entre els elements del mapa."
 
 #: Module.php:822
 msgid "[Global setting]"
-msgstr ""
+msgstr "[Paràmetre global]"
 
 #: Module.php:837
 #, php-format
@@ -783,6 +831,8 @@ msgid ""
 "Set the minimum zoom level of the map. Leave empty to use the global setting"
 " (%s)."
 msgstr ""
+"Establiu el nivell mínim de zoom del mapa. Deixeu aquest camp en blanc per "
+"utilitzar la configuració global (%s)."
 
 #: Module.php:856
 #, php-format
@@ -790,6 +840,8 @@ msgid ""
 "Set the maximum zoom level of the map. Leave empty to use the global setting"
 " (%s)."
 msgstr ""
+"Establiu el nivell màxim de zoom del mapa. Deixeu aquest camp en blanc per "
+"utilitzar la configuració global (%s)."
 
 #: Module.php:874
 msgid ""
@@ -797,6 +849,9 @@ msgid ""
 "clicking \"Set the current view as the default view\". Leave unconfigured to"
 " use the global setting."
 msgstr ""
+"Establiu els límits predeterminats del mapa navegant fins a la vista "
+"desitjada i fent clic a \"Estableix la vista actual com a predeterminada\". "
+"Deixeu aquesta opció sense configurar per utilitzar la configuració global."
 
 #: Module.php:909
 msgid "Add feature presence to advanced search"

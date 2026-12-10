@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 10:45-0500\n"
+"POT-Creation-Date: 2026-12-10 11:20-0500\n"
 "PO-Revision-Date: 2017-09-14 20:15+0000\n"
 "Last-Translator: Iametza Interaktiboa, 2024\n"
 "Language-Team: Basque (https://app.transifex.com/omeka/teams/14184/eu/)\n"
@@ -56,8 +56,8 @@ msgstr "Sartu etiketa markatzailea"
 #: src/Site/BlockLayout/MapGroups.php:78
 #, php-format
 msgid ""
-"This block requires MySQL 8.0.24+ or MariaDB 11.7+. Your database version is"
-" %s."
+"This block requires MySQL 8.0.24+ or MariaDB 12.0.1+. Your database version "
+"is %s."
 msgstr ""
 
 #: src/View/Helper/FormDefaultBounds.php:32
@@ -653,6 +653,14 @@ msgstr ""
 
 #: config/module.config.php:144
 msgid "Return to groups"
+msgstr ""
+
+#: config/module.config.php:145
+msgid "Type a place, then press Enter"
+msgstr ""
+
+#: config/module.config.php:146
+msgid "No places found"
 msgstr ""
 
 #: Module.php:91

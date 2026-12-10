@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 10:45-0500\n"
+"POT-Creation-Date: 2026-12-10 11:20-0500\n"
 "PO-Revision-Date: 2017-09-14 20:15+0000\n"
 "Last-Translator: Giorgio Comai <g@giorgiocomai.eu>, 2026\n"
 "Language-Team: Italian (https://app.transifex.com/omeka/teams/14184/it/)\n"
@@ -57,11 +57,9 @@ msgstr "Inserisci un'etichetta per l'indicatore"
 #: src/Site/BlockLayout/MapGroups.php:78
 #, php-format
 msgid ""
-"This block requires MySQL 8.0.24+ or MariaDB 11.7+. Your database version is"
-" %s."
+"This block requires MySQL 8.0.24+ or MariaDB 12.0.1+. Your database version "
+"is %s."
 msgstr ""
-"Questo blocco necessita di MySQL 8.0.24+ o di MariaDB 11.7+. La versione del"
-" tuo database è %s."
 
 #: src/View/Helper/FormDefaultBounds.php:32
 msgid "Default bounds"
@@ -197,7 +195,7 @@ msgstr "Immagine dell'oggetto"
 
 #: view/common/mapping-item-form.phtml:41
 msgid "No Image"
-msgstr ""
+msgstr "Nessuna immagine"
 
 #: view/common/mapping-item-form.phtml:62
 msgid "Feature label"
@@ -608,6 +606,12 @@ msgid ""
 "that matches any part of the property value.</li><li>\"Is resource with "
 "ID\": enter the resource ID (item, item set, media).</li></ul>"
 msgstr ""
+"<p>Inserisci i valori, separati da un 'a capo'. Il formato di ogni valore "
+"dipende dal tipo di query:</p><ul><li>\"È esattamente\": inserisci un valore"
+" che corrisponda esattamente ad un valore della "
+"proprietà.</li><li>\"Contiene\": inserisci un valore che corrisponda a parte"
+" del valore della proprietà.</li><li>\"È una risorsa con ID\": inserisci una"
+" risorsa con ID (contenuto, collezione, media).</li></ul>"
 
 #: src/Form/Element/UpdateFeatures.php:27
 msgid "[Remove label]"
@@ -693,13 +697,21 @@ msgstr "Seleziona un gruppo"
 msgid "Return to groups"
 msgstr "Ritorna ai gruppi"
 
+#: config/module.config.php:145
+msgid "Type a place, then press Enter"
+msgstr ""
+
+#: config/module.config.php:146
+msgid "No places found"
+msgstr ""
+
 #: Module.php:91
 msgid "CARTO (requires an API key)"
 msgstr "CARTO (sono necessarie chiavi API)"
 
 #: Module.php:92
 msgid "Géoportail (detailed for France only)"
-msgstr ""
+msgstr "Géoportail (dettagliato solo per la Francia)"
 
 #: Module.php:93
 msgid "Mapbox (requires an access token)"
@@ -711,11 +723,11 @@ msgstr "Stamen (richiede un conto Stadia)"
 
 #: Module.php:95
 msgid "TopPlusOpen (detailed for Europe only)"
-msgstr ""
+msgstr "TopPlusOpen (dettagliato solo per l'Europa)"
 
 #: Module.php:96
 msgid "USGS (detailed for the United States only)"
-msgstr ""
+msgstr "USGS (dettagliato solo per gli Stati Uniti)"
 
 #: Module.php:416
 msgid "Delete features"

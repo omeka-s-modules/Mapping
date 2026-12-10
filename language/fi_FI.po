@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 10:45-0500\n"
+"POT-Creation-Date: 2026-12-10 11:20-0500\n"
 "PO-Revision-Date: 2017-09-14 20:15+0000\n"
 "Last-Translator: Matti Lassila <matti.lassila@gmail.com>, 2026\n"
 "Language-Team: Finnish (Finland) (https://app.transifex.com/omeka/teams/14184/fi_FI/)\n"
@@ -56,15 +56,13 @@ msgstr "Anna karttamerkinnän selite"
 #: src/Site/BlockLayout/MapGroups.php:78
 #, php-format
 msgid ""
-"This block requires MySQL 8.0.24+ or MariaDB 11.7+. Your database version is"
-" %s."
+"This block requires MySQL 8.0.24+ or MariaDB 12.0.1+. Your database version "
+"is %s."
 msgstr ""
-"Tämä lohko edellyttää MySQL 8.0.24+ tai MariaDB 11.7+. Tietokantasi versio "
-"on %s."
 
 #: src/View/Helper/FormDefaultBounds.php:32
 msgid "Default bounds"
-msgstr ""
+msgstr "Oletusrajat"
 
 #: view/common/advanced-search/mapping-item-feature-presence.phtml:3
 msgid "Search by map feature presence"
@@ -132,7 +130,7 @@ msgstr ""
 
 #: view/common/block-layout/mapping-block-form/default-view.phtml:8
 msgid "Set default map view"
-msgstr ""
+msgstr "Aseta kartan oletusnäkymä"
 
 #: view/common/block-layout/mapping-block-form/groups.phtml:1
 msgid "Groups"
@@ -180,7 +178,7 @@ msgstr "Oletusrajat (sw_lng,sw_lat,ne_lng,ne_lat)"
 
 #: view/common/mapping-item-form.phtml:30
 msgid "Edit item map features"
-msgstr ""
+msgstr "Muokkaa aineiston karttakohteita"
 
 #: view/common/mapping-item-form.phtml:39
 msgid "Close Me"
@@ -192,7 +190,7 @@ msgstr "Kohteen kuva"
 
 #: view/common/mapping-item-form.phtml:41
 msgid "No Image"
-msgstr ""
+msgstr "Ei kuvaa"
 
 #: view/common/mapping-item-form.phtml:62
 msgid "Feature label"
@@ -266,6 +264,13 @@ msgid ""
 "consider Esri.NatGeoWorldMap or OpenTopoMap, which have higher contrast "
 "between map features."
 msgstr ""
+"Valitse pohjakartan tarjoaja. Oletus on OpenStreetMap.Mapnik. Näitä "
+"palveluntarjoajia tarjotaan sellaisinaan. Palvelun saatavuutta tai nopeutta "
+"ei taata. Avainta tai käyttöoikeustunnusta edellyttävät pohjakartat "
+"käyttävät yleisissä asetuksissa määritettyjä tunnistetietoja ja näyttävät "
+"OpenStreetMapin, kunnes ne on määritetty. Harkitse heikkonäköisten "
+"kävijöiden huomioimiseksi Esri.NatGeoWorldMap- tai OpenTopoMap-pohjakarttaa,"
+" joissa karttakohteiden välinen kontrasti on suurempi."
 
 #: src/Form/Fieldset/DefaultViewFieldset.php:28 Module.php:734 Module.php:835
 msgid "Minimum zoom level"
@@ -382,15 +387,15 @@ msgstr ""
 
 #: src/Form/Fieldset/TimelineFieldset.php:64
 msgid "Timeline theme"
-msgstr ""
+msgstr "Aikajanan teema"
 
 #: src/Form/Fieldset/TimelineFieldset.php:65
 msgid "Select the TimelineJS theme."
-msgstr ""
+msgstr "Valitse TimelineJS-teema."
 
 #: src/Form/Fieldset/TimelineFieldset.php:68
 msgid "Contrast"
-msgstr ""
+msgstr "Kontrasti"
 
 #: src/Form/Fieldset/TimelineFieldset.php:77
 msgid "Timeline navigation position"
@@ -448,7 +453,7 @@ msgstr "Web Map Service (WMS)"
 
 #: src/Form/Fieldset/OverlaysFieldset.php:32
 msgid "Web Map Tile Service (WMTS)"
-msgstr ""
+msgstr "Web Map Tile Service (WMTS)"
 
 #: src/Form/Fieldset/OverlaysFieldset.php:33
 msgid "IIIF Georeference Annotation"
@@ -518,19 +523,19 @@ msgstr ""
 
 #: src/Form/Fieldset/OverlaysFieldset.php:188
 msgid "Layer"
-msgstr ""
+msgstr "Taso"
 
 #: src/Form/Fieldset/OverlaysFieldset.php:198
 msgid "Tile matrix set"
-msgstr ""
+msgstr "Karttatiilimatriisijoukko"
 
 #: src/Form/Fieldset/OverlaysFieldset.php:208
 msgid "Style"
-msgstr ""
+msgstr "Tyyli"
 
 #: src/Form/Fieldset/OverlaysFieldset.php:209
 msgid "The WMTS style. Defaults to \"default\"."
-msgstr ""
+msgstr "WMTS-tyyli. Oletusarvo on \"default\"."
 
 #: src/Form/Fieldset/GroupsFieldset.php:10
 #: src/Form/Fieldset/GroupsFieldset.php:84
@@ -589,6 +594,11 @@ msgid ""
 "that matches any part of the property value.</li><li>\"Is resource with "
 "ID\": enter the resource ID (item, item set, media).</li></ul>"
 msgstr ""
+"<p>Anna arvot kukin omalle rivilleen. Arvojen muoto riippuu kyselyn "
+"tyypistä:</p><ul><li>\"On täsmälleen\": anna arvo, joka vastaa täsmälleen "
+"ominaisuuden arvoa.</li><li>\"Sisältää\": anna arvo, joka vastaa jotakin "
+"ominaisuuden arvon osaa.</li><li>\"On resurssi, jolla on ID\": anna "
+"resurssin ID (aineisto, aineistokokoelma, media).</li></ul>"
 
 #: src/Form/Element/UpdateFeatures.php:27
 msgid "[Remove label]"
@@ -669,35 +679,43 @@ msgstr "[Oletustarjoaja]"
 
 #: config/module.config.php:143
 msgid "Select a group"
-msgstr ""
+msgstr "Valitse ryhmä"
 
 #: config/module.config.php:144
 msgid "Return to groups"
 msgstr "Palaa ryhmiin"
 
+#: config/module.config.php:145
+msgid "Type a place, then press Enter"
+msgstr ""
+
+#: config/module.config.php:146
+msgid "No places found"
+msgstr ""
+
 #: Module.php:91
 msgid "CARTO (requires an API key)"
-msgstr ""
+msgstr "CARTO (edellyttää API-avainta)"
 
 #: Module.php:92
 msgid "Géoportail (detailed for France only)"
-msgstr ""
+msgstr "Géoportail (yksityiskohtainen vain Ranskan osalta)"
 
 #: Module.php:93
 msgid "Mapbox (requires an access token)"
-msgstr ""
+msgstr "Mapbox (edellyttää käyttöoikeustunnusta)"
 
 #: Module.php:94
 msgid "Stamen (requires a Stadia account)"
-msgstr ""
+msgstr "Stamen (edellyttää Stadia-tiliä)"
 
 #: Module.php:95
 msgid "TopPlusOpen (detailed for Europe only)"
-msgstr ""
+msgstr "TopPlusOpen (yksityiskohtainen vain Euroopan osalta)"
 
 #: Module.php:96
 msgid "USGS (detailed for the United States only)"
-msgstr ""
+msgstr "USGS (yksityiskohtainen vain Yhdysvaltojen osalta)"
 
 #: Module.php:416
 msgid "Delete features"
@@ -721,10 +739,17 @@ msgid ""
 "consider Esri.NatGeoWorldMap or OpenTopoMap, which have higher contrast "
 "between map features."
 msgstr ""
+"Valitse pohjakartan tarjoaja. Oletus on OpenStreetMap.Mapnik. Näitä "
+"palveluntarjoajia tarjotaan sellaisinaan. Palvelun saatavuutta tai nopeutta "
+"ei taata. Stamen edellyttää, että tämän asennuksen verkkotunnus "
+"rekisteröidään Stadia-tilille osoitteessa %s; yksi rekisteröinti kattaa "
+"kaikki sivustot. Harkitse heikkonäköisten kävijöiden huomioimiseksi "
+"Esri.NatGeoWorldMap- tai OpenTopoMap-pohjakarttaa, joissa karttakohteiden "
+"välinen kontrasti on suurempi."
 
 #: Module.php:698
 msgid "Carto API key"
-msgstr ""
+msgstr "Carton API-avain"
 
 #: Module.php:700
 #, php-format
@@ -733,10 +758,14 @@ msgid ""
 "OpenStreetMap instead. Applies to every site in this installation, and is "
 "visible to anyone who views a map. Get a key at %s."
 msgstr ""
+"Ilman avainta Carto lisää jokaiseen karttatiileen vesileiman, joten Carton "
+"pohjakarttojen sijaan näytetään OpenStreetMap. Avain koskee kaikkia tämän "
+"asennuksen sivustoja ja näkyy kaikille kartan katsojille. Hanki avain "
+"osoitteesta %s."
 
 #: Module.php:716
 msgid "Mapbox access token"
-msgstr ""
+msgstr "Mapboxin käyttöoikeustunnus"
 
 #: Module.php:718
 #, php-format
@@ -746,12 +775,18 @@ msgid ""
 "every site in this installation, and is visible to anyone who views a map. "
 "Get a token at %s."
 msgstr ""
+"Ilman käyttöoikeustunnusta Mapbox ei toimita karttatiiliä, joten Mapboxin "
+"pohjakartan sijaan näytetään OpenStreetMap. Käytöstä laskutetaan tunnukseen "
+"liitettyä tiliä. Tunnus koskee kaikkia tämän asennuksen sivustoja ja näkyy "
+"kaikille kartan katsojille. Hanki tunnus osoitteesta %s."
 
 #: Module.php:767
 msgid ""
 "Set the default bounds of the map by navigating to the desired view and "
 "clicking \"Set the current view as the default view\"."
 msgstr ""
+"Aseta kartan oletusrajat siirtymällä haluttuun näkymään ja napsauttamalla "
+"\"Aseta nykyinen näkymä oletusnäkymäksi\"."
 
 #: Module.php:819
 #, php-format
@@ -763,10 +798,18 @@ msgid ""
 "low vision, consider Esri.NatGeoWorldMap or OpenTopoMap, which have higher "
 "contrast between map features."
 msgstr ""
+"Valitse pohjakartan tarjoaja. Jätä tyhjäksi, jos haluat käyttää yleistä "
+"asetusta (%s). Näitä palveluntarjoajia tarjotaan sellaisinaan. Palvelun "
+"saatavuutta tai nopeutta ei taata. Avainta tai käyttöoikeustunnusta "
+"edellyttävät pohjakartat käyttävät yleisissä asetuksissa määritettyjä "
+"tunnistetietoja ja näyttävät OpenStreetMapin, kunnes ne on määritetty. "
+"Harkitse heikkonäköisten kävijöiden huomioimiseksi Esri.NatGeoWorldMap- tai "
+"OpenTopoMap-pohjakarttaa, joissa karttakohteiden välinen kontrasti on "
+"suurempi."
 
 #: Module.php:822
 msgid "[Global setting]"
-msgstr ""
+msgstr "[Yleinen asetus]"
 
 #: Module.php:837
 #, php-format
@@ -774,6 +817,8 @@ msgid ""
 "Set the minimum zoom level of the map. Leave empty to use the global setting"
 " (%s)."
 msgstr ""
+"Aseta kartan vähimmäiszoomaustaso. Jätä tyhjäksi, jos haluat käyttää yleistä"
+" asetusta (%s)."
 
 #: Module.php:856
 #, php-format
@@ -781,6 +826,8 @@ msgid ""
 "Set the maximum zoom level of the map. Leave empty to use the global setting"
 " (%s)."
 msgstr ""
+"Aseta kartan enimmäiszoomaustaso. Jätä tyhjäksi, jos haluat käyttää yleistä "
+"asetusta (%s)."
 
 #: Module.php:874
 msgid ""
@@ -788,6 +835,9 @@ msgid ""
 "clicking \"Set the current view as the default view\". Leave unconfigured to"
 " use the global setting."
 msgstr ""
+"Aseta kartan oletusrajat siirtymällä haluttuun näkymään ja napsauttamalla "
+"\"Aseta nykyinen näkymä oletusnäkymäksi\". Jätä määrittämättä, jos haluat "
+"käyttää yleistä asetusta."
 
 #: Module.php:909
 msgid "Add feature presence to advanced search"
