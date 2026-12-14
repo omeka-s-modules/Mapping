@@ -1,7 +1,7 @@
 <?php
 namespace Mapping\Service\BlockLayout;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Mapping\Site\BlockLayout\Map;
 use Mapping\Site\BlockLayout\MapGroups;
 use Mapping\Site\BlockLayout\MapQuery;
@@ -23,12 +23,15 @@ class MapFactory implements FactoryInterface
                 $blockLayout = new MapQuery;
                 $blockLayout->setModuleManager($services->get('Omeka\ModuleManager'));
                 $blockLayout->setFormElementManager($services->get('FormElementManager'));
+                $blockLayout->setConnection($services->get('Omeka\Connection'));
                 $blockLayout->setApiManager($services->get('Omeka\ApiManager'));
                 break;
             case 'mappingMap':
                 $blockLayout = new Map;
                 $blockLayout->setModuleManager($services->get('Omeka\ModuleManager'));
                 $blockLayout->setFormElementManager($services->get('FormElementManager'));
+                $blockLayout->setConnection($services->get('Omeka\Connection'));
+                $blockLayout->setApiManager($services->get('Omeka\ApiManager'));
                 break;
         }
         return $blockLayout;

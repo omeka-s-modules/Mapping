@@ -148,7 +148,7 @@ return [
     'translator' => [
         'translation_file_patterns' => [
             [
-                'type' => 'gettext',
+                'type' => \Laminas\I18n\Translator\Loader\Gettext::class,
                 'base_dir' => dirname(__DIR__) . '/language',
                 'pattern' => '%s.mo',
                 'text_domain' => null,
@@ -167,12 +167,12 @@ return [
     ],
     'static_site_export' => [
         'vendor_packages' => [
-            'omeka-mapping' => sprintf('%s/modules/Mapping/src/StaticSiteExport/omeka-mapping', OMEKA_PATH),
-            'leaflet' => sprintf('%s/modules/Mapping/src/StaticSiteExport/leaflet', OMEKA_PATH),
-            'leaflet.markercluster' => sprintf('%s/modules/Mapping/src/StaticSiteExport/leaflet.markercluster', OMEKA_PATH),
+            'omeka-mapping' => sprintf('%s/src/StaticSiteExport/omeka-mapping', dirname(__DIR__)),
+            'leaflet' => sprintf('%s/src/StaticSiteExport/leaflet', dirname(__DIR__)),
+            'leaflet.markercluster' => sprintf('%s/src/StaticSiteExport/leaflet.markercluster', dirname(__DIR__)),
         ],
         'shortcodes' => [
-            'omeka-mapping-features' => sprintf('%s/modules/Mapping/src/StaticSiteExport/omeka-mapping-features.html', OMEKA_PATH),
+            'omeka-mapping-features' => sprintf('%s/src/StaticSiteExport/omeka-mapping-features.html', dirname(__DIR__)),
         ],
         'block_layouts' => [
             'invokables' => [

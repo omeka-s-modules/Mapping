@@ -4,6 +4,7 @@ namespace Mapping\Site\BlockLayout;
 use Composer\Semver\Comparator;
 use Doctrine\DBAL\Connection;
 use Laminas\View\Renderer\PhpRenderer;
+use Mapping\Form\Fieldset\TimelineFieldset;
 use Mapping\Module;
 use NumericDataTypes\DataType\Timestamp;
 use Omeka\Api\Exception\NotFoundException;
@@ -19,6 +20,11 @@ abstract class AbstractMap extends AbstractBlockLayout
     protected $connection;
 
     protected $apiManager;
+
+    /**
+     * @var \Omeka\Api\Representation\PropertyRepresentation[]
+     */
+    protected $timelineProperties = [];
 
     public function prepareForm(PhpRenderer $view)
     {
@@ -71,20 +77,24 @@ abstract class AbstractMap extends AbstractBlockLayout
     public function timelineIsAvailable()
     {
         // Available when the NumericDataTypes module is active and the version
-        // >= 1.1.0 (when it introduced interval data type).
+        // >= 1.1.0 (when it introduced interval data type), or when the module
+        // DataTypeEdtf is active.
         $module = $this->moduleManager->getModule('NumericDataTypes');
-        return (
-            $module
+        if ($module
             && ModuleManager::STATE_ACTIVE === $module->getState()
             && Comparator::greaterThanOrEqualTo($module->getDb('version'), '1.1.0')
-        );
+        ) {
+            return true;
+        }
+        $module = $this->moduleManager->getModule('DataTypeEdtf');
+        return $module && ModuleManager::STATE_ACTIVE === $module->getState();
     }
 
     /**
      * Get timeline options.
      *
      * @see https://timeline.knightlab.com/docs/options.html
-     * @param srray $data
+     * @param array $data
      * @return array
      */
     public function getTimelineOptions(array $data)
@@ -135,6 +145,66 @@ abstract class AbstractMap extends AbstractBlockLayout
      * @param array $dataTypeProperties
      * @return array
      */
+    /**
+     * Get the ids of the items to set on the timeline, a sample of 100 by date.
+     *
+     * Only the items with a date value of a timeline property are kept, so the
+     * items without date are not read one by one. When there are more items,
+     * they are sorted by date and sampled at regular intervals, so the sample
+     * represents the whole period.
+     */
+    public function getTimelineItemIds(array $itemsQuery, array $dataTypeProperties): array
+    {
+        // TimelineJS is not usable with too many events, and each event requires
+        // to read its item.
+        $maxEvents = 100;
+
+        // The items without features are skipped early, and the edtf values
+        // without start date (invalid or open) too.
+        $tables = [
+            'numeric:timestamp' => ['numeric_data_types_timestamp', '`t`.`value`', ''],
+            'numeric:interval' => ['numeric_data_types_interval', '`t`.`value`', ''],
+            'edtf:date' => ['data_type_edtf', '`t`.`value_min_date`', ' AND `t`.`value_min_date` <> ' . PHP_INT_MIN],
+        ];
+        // Dates of the items, keyed by item id. The scales of the data types
+        // differ, so the dates are compared only inside the first property that
+        // dates an item.
+        $dates = [];
+        foreach ($dataTypeProperties as $dataTypeProperty) {
+            $parts = explode(':', $dataTypeProperty);
+            [$table, $column, $condition] = $tables[$parts[0] . ':' . ($parts[1] ?? '')] ?? [null, null, ''];
+            if ($table && !empty($parts[2])) {
+                $dates += $this->connection->fetchAllKeyValue(
+                    "SELECT `t`.`resource_id`, MIN($column) FROM `$table` `t` JOIN `mapping_feature` `f` ON `f`.`item_id` = `t`.`resource_id` WHERE `t`.`property_id` = ?$condition GROUP BY `t`.`resource_id`",
+                    [(int) $parts[2]]
+                );
+            }
+        }
+        if (isset($itemsQuery['id'])) {
+            $queryIds = is_array($itemsQuery['id']) ? $itemsQuery['id'] : explode(',', (string) $itemsQuery['id']);
+            $dates = array_intersect_key($dates, array_flip(array_map('intval', $queryIds)));
+        }
+        if (!$dates) {
+            return [];
+        }
+
+        // Keep the items visible on the site, then sample them by date.
+        $itemsQuery['id'] = array_keys($dates);
+        $itemsQuery['has_features'] = true;
+        $itemsQuery['limit'] = 100000;
+        $ids = array_values($this->apiManager->search('items', $itemsQuery, ['returnScalar' => 'id'])->getContent());
+        $total = count($ids);
+        if ($total <= $maxEvents) {
+            return $ids;
+        }
+        usort($ids, fn ($a, $b) => $dates[$a] <=> $dates[$b]);
+        $sample = [];
+        for ($i = 0; $i < $maxEvents; $i++) {
+            $sample[] = $ids[intdiv($i * ($total - 1), $maxEvents - 1)];
+        }
+        return $sample;
+    }
+
     public function getTimelineEvent($itemId, array $dataTypeProperties, $view)
     {
         $query = [
@@ -151,13 +221,22 @@ abstract class AbstractMap extends AbstractBlockLayout
         $value = null;
         foreach ($dataTypeProperties as $dataTypeProperty) {
             $dataTypeProperty = explode(':', $dataTypeProperty);
-            try {
-                $property = $view->api()->read('properties', $dataTypeProperty[2])->getContent();
-            } catch (NotFoundException $e) {
+            if (!array_key_exists($dataTypeProperty[2], $this->timelineProperties)) {
+                try {
+                    $this->timelineProperties[$dataTypeProperty[2]] = $view->api()->read('properties', $dataTypeProperty[2])->getContent();
+                } catch (NotFoundException $e) {
+                    $this->timelineProperties[$dataTypeProperty[2]] = null;
+                }
+            }
+            $property = $this->timelineProperties[$dataTypeProperty[2]];
+            if (!$property) {
                 // Invalid property.
                 continue;
             }
-            $dataType = sprintf('%s:%s', $dataTypeProperty[0], $dataTypeProperty[1]);
+            $dataType = TimelineFieldset::TIMELINE_DATA_TYPES[$dataTypeProperty[0] . ':' . $dataTypeProperty[1]] ?? null;
+            if (!$dataType) {
+                continue;
+            }
             $value = $item->value($property->term(), ['type' => $dataType]);
             if ($value) {
                 // Set only the first matching numeric value.
@@ -192,7 +271,14 @@ abstract class AbstractMap extends AbstractBlockLayout
         }
 
         // Set the start and end "date" objects.
-        if ('numeric:timestamp' === $dataType) {
+        if ('edtf' === $dataType) {
+            $dates = $this->getEdtfTimelineDates($item->id(), $property->id());
+            if (!$dates) {
+                return;
+            }
+            $event += $dates;
+            $event['display_date'] = trim(strip_tags($value->asHtml()));
+        } elseif ('numeric:timestamp' === $dataType) {
             $dateTime = Timestamp::getDateTimeFromValue($value->value());
             $event['start_date'] = [
                 'year' => $dateTime['year'],
@@ -232,6 +318,36 @@ abstract class AbstractMap extends AbstractBlockLayout
             );
         }
         return $event;
+    }
+
+    /**
+     * Get the timeline start and end dates of the first edtf value of an item.
+     *
+     * The dates are the bounds indexed by the module DataTypeEdtf, packed as
+     * (year + offset) * 10000 + month * 100 + day.
+     */
+    protected function getEdtfTimelineDates(int $itemId, int $propertyId): ?array
+    {
+        $row = $this->connection->fetchAssociative(
+            'SELECT `value_min_date`, `value_max_date` FROM `data_type_edtf` WHERE `resource_id` = ? AND `property_id` = ? AND `value_min_date` <> ' . PHP_INT_MIN . ' ORDER BY `id` LIMIT 1',
+            [$itemId, $propertyId]
+        );
+        if (!$row) {
+            return null;
+        }
+        $unpack = function ($packed): array {
+            $packed = (int) $packed;
+            return [
+                'year' => intdiv($packed, 10000) - \DataTypeEdtf\DataType\Edtf::YEAR_OFFSET,
+                'month' => intdiv($packed % 10000, 100),
+                'day' => $packed % 100,
+            ];
+        };
+        $dates = ['start_date' => $unpack($row['value_min_date'])];
+        if ((int) $row['value_max_date'] !== PHP_INT_MAX) {
+            $dates['end_date'] = $unpack($row['value_max_date']);
+        }
+        return $dates;
     }
 
     public function setFormElementManager($formElementManager)

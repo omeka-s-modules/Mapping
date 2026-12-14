@@ -106,7 +106,8 @@ const editFeature = function(feature) {
  */
 const deleteFeature = function(feature) {
     // Remove the corresponding feature inputs from the form.
-    $(`input[name^="${getFeatureNamePrefix(feature)}"]`).remove();
+    // The bracket avoids to match layer 10 with prefix of layer 1.
+    $(`input[name^="${getFeatureNamePrefix(feature)}["]`).remove();
 }
 
 /**
@@ -281,10 +282,18 @@ map.on('geosearch/showlocation', function(e) {
 });
 
 // Switching sections changes map dimensions, so make the necessary adjustments.
+// Check target because the content is resized only when the sidebar is toggled.
 $('#mapping-section').on('o:section-opened', function(e) {
-    $('#content').one('transitionend', function(e) {
+    const refreshMap = function() {
         map.invalidateSize();
         setView();
+    };
+    refreshMap();
+    $('#content').off('transitionend.mapping').on('transitionend.mapping', function(e) {
+        if (e.target === this) {
+            $(this).off('transitionend.mapping');
+            refreshMap();
+        }
     });
 });
 

@@ -13,7 +13,7 @@ class MappingRepresentation extends AbstractEntityRepresentation
     public function getJsonLd()
     {
         return [
-            'o:item' => $this->item()->getReference(),
+            'o:item' => $this->item()->getReference()->jsonSerialize(),
             'o-module-mapping:bounds' => $this->bounds(),
         ];
     }

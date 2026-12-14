@@ -1,7 +1,7 @@
 <?php
 namespace Mapping\Service\Form\Element;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Mapping\Form\Element\UpdateFeatures;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 

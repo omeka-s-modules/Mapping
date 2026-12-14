@@ -1,6 +1,12 @@
 <?php
 namespace Mapping;
 
+// Load the module dependencies when installed as a zip. With composer,
+// libraries are stored in omeka vendor/ and the module has none.
+if (file_exists(__DIR__ . '/vendor/autoload.php')) {
+    require_once __DIR__ . '/vendor/autoload.php';
+}
+
 use Composer\Semver\Comparator;
 use Doctrine\ORM\Events;
 use Mapping\Db\Event\Listener\DetachOrphanMappings;
@@ -14,7 +20,6 @@ use Omeka\Module\AbstractModule;
 use Omeka\Permissions\Acl;
 use Laminas\EventManager\Event;
 use Laminas\EventManager\SharedEventManagerInterface;
-use Laminas\ModuleManager\ModuleManager;
 use Laminas\Mvc\MvcEvent;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use LongitudeOne\Spatial\PHP\Types\Geography;
@@ -96,10 +101,6 @@ class Module extends AbstractModule
         'USGS' => 'USGS (detailed for the United States only)', // @translate
     ];
 
-    public function init(ModuleManager $moduleManager)
-    {
-        require_once sprintf('%s/vendor/autoload.php', __DIR__);
-    }
 
     public function getConfig()
     {
@@ -155,18 +156,18 @@ class Module extends AbstractModule
     public function install(ServiceLocatorInterface $serviceLocator)
     {
         $conn = $serviceLocator->get('Omeka\Connection');
-        $conn->exec("CREATE TABLE mapping_feature (id INT UNSIGNED AUTO_INCREMENT NOT NULL, item_id INT NOT NULL, media_id INT DEFAULT NULL, `label` VARCHAR(255) DEFAULT NULL, geography GEOMETRY NOT NULL COMMENT '(DC2Type:geography)', INDEX IDX_34879C46126F525E (item_id), INDEX IDX_34879C46EA9FDD75 (media_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;");
-        $conn->exec("CREATE TABLE mapping (id INT AUTO_INCREMENT NOT NULL, item_id INT NOT NULL, bounds VARCHAR(255) DEFAULT NULL, UNIQUE INDEX UNIQ_49E62C8A126F525E (item_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;");
-        $conn->exec("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46126F525E FOREIGN KEY (item_id) REFERENCES item (id) ON DELETE CASCADE;");
-        $conn->exec("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46EA9FDD75 FOREIGN KEY (media_id) REFERENCES media (id) ON DELETE SET NULL;");
-        $conn->exec("ALTER TABLE mapping ADD CONSTRAINT FK_49E62C8A126F525E FOREIGN KEY (item_id) REFERENCES item (id) ON DELETE CASCADE;");
+        $conn->executeStatement("CREATE TABLE mapping_feature (id INT UNSIGNED AUTO_INCREMENT NOT NULL, item_id INT NOT NULL, media_id INT DEFAULT NULL, `label` VARCHAR(255) DEFAULT NULL, geography GEOMETRY NOT NULL COMMENT '(DC2Type:geography)', INDEX IDX_34879C46126F525E (item_id), INDEX IDX_34879C46EA9FDD75 (media_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;");
+        $conn->executeStatement("CREATE TABLE mapping (id INT AUTO_INCREMENT NOT NULL, item_id INT NOT NULL, bounds VARCHAR(255) DEFAULT NULL, UNIQUE INDEX UNIQ_49E62C8A126F525E (item_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;");
+        $conn->executeStatement("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46126F525E FOREIGN KEY (item_id) REFERENCES item (id) ON DELETE CASCADE;");
+        $conn->executeStatement("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46EA9FDD75 FOREIGN KEY (media_id) REFERENCES media (id) ON DELETE SET NULL;");
+        $conn->executeStatement("ALTER TABLE mapping ADD CONSTRAINT FK_49E62C8A126F525E FOREIGN KEY (item_id) REFERENCES item (id) ON DELETE CASCADE;");
     }
 
     public function uninstall(ServiceLocatorInterface $serviceLocator)
     {
         $conn = $serviceLocator->get('Omeka\Connection');
-        $conn->exec('DROP TABLE IF EXISTS mapping;');
-        $conn->exec('DROP TABLE IF EXISTS mapping_feature');
+        $conn->executeStatement('DROP TABLE IF EXISTS mapping;');
+        $conn->executeStatement('DROP TABLE IF EXISTS mapping_feature');
     }
 
     public function upgrade($oldVersion, $newVersion, ServiceLocatorInterface $services)
@@ -176,7 +177,7 @@ class Module extends AbstractModule
         }
         if (Comparator::lessThan($oldVersion, '2.0.0-alpha1')) {
             $conn = $services->get('Omeka\Connection');
-            $conn->exec("UPDATE site_setting SET id = 'mapping_advanced_search_add_feature_presence' WHERE id = 'mapping_advanced_search_add_marker_presence'");
+            $conn->executeStatement("UPDATE site_setting SET id = 'mapping_advanced_search_add_feature_presence' WHERE id = 'mapping_advanced_search_add_marker_presence'");
         }
         if (Comparator::lessThan($oldVersion, '2.1.0')) {
             $this->upgradeToV2_1($services);
@@ -198,9 +199,9 @@ class Module extends AbstractModule
         };
 
         // Create the mapping_feature table.
-        $conn->exec("CREATE TABLE mapping_feature (id INT UNSIGNED AUTO_INCREMENT NOT NULL, item_id INT NOT NULL, media_id INT DEFAULT NULL, `label` VARCHAR(255) DEFAULT NULL, geography GEOMETRY NOT NULL COMMENT '(DC2Type:geography)', INDEX IDX_34879C46126F525E (item_id), INDEX IDX_34879C46EA9FDD75 (media_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;");
-        $conn->exec("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46126F525E FOREIGN KEY (item_id) REFERENCES item (id) ON DELETE CASCADE;");
-        $conn->exec("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46EA9FDD75 FOREIGN KEY (media_id) REFERENCES media (id) ON DELETE SET NULL;");
+        $conn->executeStatement("CREATE TABLE mapping_feature (id INT UNSIGNED AUTO_INCREMENT NOT NULL, item_id INT NOT NULL, media_id INT DEFAULT NULL, `label` VARCHAR(255) DEFAULT NULL, geography GEOMETRY NOT NULL COMMENT '(DC2Type:geography)', INDEX IDX_34879C46126F525E (item_id), INDEX IDX_34879C46EA9FDD75 (media_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;");
+        $conn->executeStatement("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46126F525E FOREIGN KEY (item_id) REFERENCES item (id) ON DELETE CASCADE;");
+        $conn->executeStatement("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46EA9FDD75 FOREIGN KEY (media_id) REFERENCES media (id) ON DELETE SET NULL;");
 
         // Prepare the insert statement.
         $insertSql = 'INSERT INTO mapping_feature (id, item_id, media_id, `label`, geography) VALUES (:id, :item_id, :media_id, :label, ST_PointFromText(:point))';
@@ -798,6 +799,9 @@ class Module extends AbstractModule
     public function addUserSettings(Event $event)
     {
         $form = $event->getTarget();
+        // The form may have no user, for example on the public registration.
+        $userId = $form->getOption('user_id');
+        $userSetting = fn (string $name) => $userId ? $form->getUserSettings()->get($name, null, $userId) : null;
         $globalSettings = $this->getServiceLocator()->get('Omeka\Settings');
 
         $globalBasemap = $globalSettings->get('mapping_basemap_provider');
@@ -824,7 +828,7 @@ class Module extends AbstractModule
             ],
             'attributes' => [
                 'id' => 'mapping-basemap-provider',
-                'value' => $form->getUserSettings()->get('mapping_basemap_provider'),
+                'value' => $userSetting('mapping_basemap_provider'),
             ],
         ]);
         $form->get('user-settings')->add([
@@ -840,7 +844,7 @@ class Module extends AbstractModule
             ],
             'attributes' => [
                 'id' => 'mapping-min-zoom',
-                'value' => $form->getUserSettings()->get('mapping_min_zoom'),
+                'value' => $userSetting('mapping_min_zoom'),
                 'min' => '0',
                 'step' => '1',
                 'placeholder' => '0',
@@ -859,7 +863,7 @@ class Module extends AbstractModule
             ],
             'attributes' => [
                 'id' => 'mapping-max-zoom',
-                'value' => $form->getUserSettings()->get('mapping_max_zoom'),
+                'value' => $userSetting('mapping_max_zoom'),
                 'min' => '0',
                 'step' => '1',
                 'placeholder' => '19',
@@ -877,7 +881,7 @@ class Module extends AbstractModule
                 'basemap_select' => '#mapping-basemap-provider',
             ],
             'attributes' => [
-                'value' => $form->getUserSettings()->get('mapping_default_bounds'),
+                'value' => $userSetting('mapping_default_bounds'),
             ],
         ]);
     }
