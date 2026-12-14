@@ -772,11 +772,28 @@ class Module extends AbstractModule
                 'value' => $settings->get('mapping_default_bounds'),
             ],
         ]);
+        $form->add([
+            'type' => 'number',
+            'name' => 'mapping_item_default_zoom',
+            'options' => [
+                'element_group' => 'mapping',
+                'label' => 'Default zoom of the map of an item', // @translate
+                'info' => 'Maximum zoom level used by default, for example 12 for a city. It can be overridden by site. Keep empty for autofit.', // @translate
+            ],
+            'attributes' => [
+                'id' => 'mapping-item-default-zoom',
+                'min' => 0,
+                'max' => 22,
+                'step' => 1,
+                'value' => $settings->get('mapping_item_default_zoom'),
+            ],
+        ]);
     }
 
     public function addGlobalSettingsInputFilters(Event $event)
     {
         $inputFilter = $event->getParam('inputFilter');
+        $inputFilter->add(['name' => 'mapping_item_default_zoom', 'required' => false, 'allow_empty' => true]);
         $inputFilter->add(['name' => 'mapping_basemap_provider', 'allow_empty' => true]);
         $inputFilter->add([
             'name' => 'mapping_carto_api_key',
@@ -950,12 +967,29 @@ class Module extends AbstractModule
                 'value' => $siteSettings->get('mapping_basemap_provider'),
             ],
         ]);
+        $form->add([
+            'type' => 'number',
+            'name' => 'mapping_item_default_zoom',
+            'options' => [
+                'element_group' => 'mapping',
+                'label' => 'Default zoom of the map of an item', // @translate
+                'info' => 'Maximum zoom level used by default, for example 12 for a city. Keep empty to use general setting.', // @translate
+            ],
+            'attributes' => [
+                'id' => 'mapping-item-default-zoom',
+                'min' => 0,
+                'max' => 22,
+                'step' => 1,
+                'value' => $siteSettings->get('mapping_item_default_zoom'),
+            ],
+        ]);
     }
 
     public function addSiteSettingsInputFilters(Event $event)
     {
         $inputFilter = $event->getParam('inputFilter');
         $inputFilter->add(['name' => 'mapping_basemap_provider', 'allow_empty' => true]);
+        $inputFilter->add(['name' => 'mapping_item_default_zoom', 'required' => false, 'allow_empty' => true]);
     }
 
     public function addMapTab(Event $event)

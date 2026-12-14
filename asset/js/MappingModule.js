@@ -8,6 +8,7 @@ const MappingModule = {
      *      - basemapProvider: (string) The default basemap provider
      *      - excludeLayersControl: (bool) Exclude the layers control?
      *      - excludeFitBoundsControl: (bool) Exclude the fit bounds control?
+     *      - fitBoundsMaxZoom: (int) Maximum zoom of the fit bounds control
      * @returns array
      */
     initializeMap: function(mapDiv, mapOptions, options) {
@@ -50,7 +51,7 @@ const MappingModule = {
             map.addControl(new L.Control.Layers(baseMaps));
         }
         if (!options.excludeFitBoundsControl) {
-            map.addControl(new L.Control.FitBounds(features));
+            map.addControl(new L.Control.FitBounds(features, {maxZoom: options.fitBoundsMaxZoom}));
         }
 
         // Set the initial view to the geographical center of world.

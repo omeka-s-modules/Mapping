@@ -3,6 +3,13 @@ $(document).ready( function() {
 const mappingMap = $('#mapping-map');
 const mappingData = mappingMap.data('mapping');
 
+// The default zoom is the maximum zoom used to fit the features.
+const defaultZoom = parseInt(mappingMap.data('default-zoom'), 10);
+const fitBoundsOptions = {padding: [50, 50]};
+if (!isNaN(defaultZoom)) {
+    fitBoundsOptions.maxZoom = defaultZoom;
+}
+
 const [
     map,
     features,
@@ -11,7 +18,8 @@ const [
     baseMaps
 ] = MappingModule.initializeMap(mappingMap[0], {}, {
     disableClustering: mappingMap.data('disable-clustering'),
-    basemapProvider: mappingMap.data('basemap-provider')
+    basemapProvider: mappingMap.data('basemap-provider'),
+    fitBoundsMaxZoom: fitBoundsOptions.maxZoom
 });
 
 let defaultBounds = null;
@@ -28,7 +36,7 @@ const setView = function() {
     } else {
         const bounds = features.getBounds();
         if (bounds.isValid()) {
-            map.fitBounds(bounds, {padding: [50, 50]});
+            map.fitBounds(bounds, fitBoundsOptions);
         }
     }
 };
