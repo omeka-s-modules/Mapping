@@ -1,6 +1,6 @@
 <?php
 $label = $feature->label();
-$media = $feature->media();
+$linked = $feature->linkedResource();
 $item = $feature->item();
 ?>
 <span class="group-type">
@@ -9,6 +9,6 @@ $item = $feature->item();
 
 <span class="group-value"><?php echo $item->link($item->displayTitle(null, $this->lang()), null, ['target' => '_blank']); ?></span>
 
-<?php if ($media): ?>
-<?php echo $this->thumbnail($media, 'medium'); ?>
+<?php if ($linked): ?>
+<?php echo $this->thumbnail($linked, 'medium'); ?>
 <?php endif; ?>

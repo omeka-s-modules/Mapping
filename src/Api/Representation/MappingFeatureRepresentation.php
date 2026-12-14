@@ -12,10 +12,14 @@ class MappingFeatureRepresentation extends AbstractEntityRepresentation
 
     public function getJsonLd()
     {
-        $media = $this->media();
+        $linked = $this->linkedResource();
+        $resourceJsonLd = $linked ? $linked->getReference() : null;
+        $resourceName = $linked ? $linked->resourceName() : null;
         return [
             'o:item' => $this->item()->getReference(),
-            'o:media' => $media ? $media->getReference() : null,
+            'o:media' => $resourceName === 'media' ? $resourceJsonLd : null,
+            'o:digital_object' => $resourceName === 'digital_objects' ? $resourceJsonLd : null,
+            'o:resource' => $resourceJsonLd,
             'o:label' => $this->label(),
             'o-module-mapping:geography-type' => $this->geographyType(),
             'o-module-mapping:geography-coordinates' => $this->geographyCoordinates(),
@@ -28,17 +32,41 @@ class MappingFeatureRepresentation extends AbstractEntityRepresentation
             ->getRepresentation($this->resource->getItem());
     }
 
+    /**
+     * Return the linked resource representation, with visibility check.
+     */
+    public function linkedResource()
+    {
+        $linked = $this->resource->getResource();
+        if (!$linked) {
+            return null;
+        }
+        $em = $this->getServiceLocator()->get('Omeka\EntityManager');
+        $entity = $em->getRepository(\Omeka\Entity\Resource::class)
+            ->findOneBy(['id' => $linked->getId()]);
+        if (!$entity) {
+            return null;
+        }
+        $resourceName = $em->getClassMetadata(get_class($entity))->discriminatorValue ?? null;
+        $adapterName = match (get_class($entity)) {
+            \Omeka\Entity\Media::class => 'media',
+            \DigitalObject\Entity\DigitalObject::class => 'digital_objects',
+            default => 'resources',
+        };
+        return $this->getAdapter($adapterName)->getRepresentation($entity);
+    }
+
+    /**
+     * Return the linked resource only when it is a Media.
+     *
+     * @deprecated Use linkedResource().
+     */
     public function media()
     {
-        // The media may not be public, so fetch the media directly from the
-        // entity manager to leverage the resource visibility filter. Otherwise,
-        // an EntityNotFound exception will be raised when attempting to fetch
-        // data from the Doctrine proxy returned from getMedia().
-        $media = $this->getServiceLocator()
-            ->get('Omeka\EntityManager')
-            ->getRepository('Omeka\Entity\Media')
-            ->findOneBy(['id' => $this->resource->getMedia()]);
-        return $this->getAdapter('media')->getRepresentation($media);
+        $linked = $this->linkedResource();
+        return $linked instanceof \Omeka\Api\Representation\MediaRepresentation
+            ? $linked
+            : null;
     }
 
     public function label()

@@ -38,7 +38,12 @@ document.addEventListener('DOMContentLoaded', function(event) {
                     popupDiv.appendChild(popupHeading);
                     if (featureData.hasThumbnails) {
                         const popupImg = document.createElement('img');
-                        popupImg.src = relUrl + 'media/' + featureData.mediaId + '/thumbnail_medium.jpg';
+                        // resourceName/resourceId are emitted alongside mediaId.
+                        // Fallback to media for older exports.
+                        const resourceName = featureData.resourceName || 'media';
+                        const resourceId = featureData.resourceId || featureData.mediaId;
+                        const folder = resourceName === 'digital_objects' ? 'digital-object' : 'media';
+                        popupImg.src = relUrl + folder + '/' + resourceId + '/thumbnail_medium.jpg';
                         popupDiv.appendChild(popupImg);
                     }
                     // Create the feature and bind the popup.

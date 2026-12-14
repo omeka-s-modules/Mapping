@@ -155,10 +155,10 @@ class Module extends AbstractModule
     public function install(ServiceLocatorInterface $serviceLocator)
     {
         $conn = $serviceLocator->get('Omeka\Connection');
-        $conn->exec("CREATE TABLE mapping_feature (id INT UNSIGNED AUTO_INCREMENT NOT NULL, item_id INT NOT NULL, media_id INT DEFAULT NULL, `label` VARCHAR(255) DEFAULT NULL, geography GEOMETRY NOT NULL COMMENT '(DC2Type:geography)', INDEX IDX_34879C46126F525E (item_id), INDEX IDX_34879C46EA9FDD75 (media_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;");
+        $conn->exec("CREATE TABLE mapping_feature (id INT UNSIGNED AUTO_INCREMENT NOT NULL, item_id INT NOT NULL, resource_id INT DEFAULT NULL, `label` VARCHAR(255) DEFAULT NULL, geography GEOMETRY NOT NULL COMMENT '(DC2Type:geography)', INDEX IDX_34879C46126F525E (item_id), INDEX IDX_34879C46EA9FDD75 (resource_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;");
         $conn->exec("CREATE TABLE mapping (id INT AUTO_INCREMENT NOT NULL, item_id INT NOT NULL, bounds VARCHAR(255) DEFAULT NULL, UNIQUE INDEX UNIQ_49E62C8A126F525E (item_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;");
         $conn->exec("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46126F525E FOREIGN KEY (item_id) REFERENCES item (id) ON DELETE CASCADE;");
-        $conn->exec("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46EA9FDD75 FOREIGN KEY (media_id) REFERENCES media (id) ON DELETE SET NULL;");
+        $conn->exec("ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46EA9FDD75 FOREIGN KEY (resource_id) REFERENCES resource (id) ON DELETE SET NULL;");
         $conn->exec("ALTER TABLE mapping ADD CONSTRAINT FK_49E62C8A126F525E FOREIGN KEY (item_id) REFERENCES item (id) ON DELETE CASCADE;");
     }
 
@@ -181,6 +181,28 @@ class Module extends AbstractModule
         if (Comparator::lessThan($oldVersion, '2.1.0')) {
             $this->upgradeToV2_1($services);
         }
+        if (Comparator::lessThan($oldVersion, '2.5.0')) {
+            $this->upgradeToV2_5($services);
+        }
+    }
+
+    /**
+     * Upgrade to Mapping version 2.5: a feature may target any resource.
+     */
+    public function upgradeToV2_5(ServiceLocatorInterface $services)
+    {
+        $conn = $services->get('Omeka\Connection');
+        // The column may have been renamed already by a previous build.
+        $hasMediaId = (bool) $conn->fetchOne(
+            "SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'mapping_feature' AND COLUMN_NAME = 'media_id'"
+        );
+        $conn->executeStatement('ALTER TABLE mapping_feature DROP FOREIGN KEY FK_34879C46EA9FDD75');
+        if ($hasMediaId) {
+            $conn->executeStatement('ALTER TABLE mapping_feature DROP INDEX IDX_34879C46EA9FDD75');
+            $conn->executeStatement('ALTER TABLE mapping_feature CHANGE media_id resource_id INT DEFAULT NULL');
+            $conn->executeStatement('ALTER TABLE mapping_feature ADD INDEX IDX_34879C46EA9FDD75 (resource_id)');
+        }
+        $conn->executeStatement('ALTER TABLE mapping_feature ADD CONSTRAINT FK_34879C46EA9FDD75 FOREIGN KEY (resource_id) REFERENCES resource (id) ON DELETE SET NULL');
     }
 
     /**
@@ -614,11 +636,12 @@ class Module extends AbstractModule
         $mappingFeatures = [];
         foreach ($features as $feature) {
             $item = $feature->item();
+            $linked = $feature->linkedResource();
             $media = $feature->media();
             // Get the feature label.
             $label = $feature->label() ?? '';
-            if (0 === strlen($label) && $media) {
-                $label = $media->displayTitle();
+            if (0 === strlen($label) && $linked) {
+                $label = $linked->displayTitle();
             }
             if (0 === strlen($label)) {
                 $label = $item->displayTitle();
@@ -628,7 +651,11 @@ class Module extends AbstractModule
                 'label' => $label,
                 'itemId' => $item->id(),
                 'mediaId' => $media ? $media->id() : null,
-                'hasThumbnails' => $media ? $media->hasThumbnails() : null,
+                'resourceId' => $linked ? $linked->id() : null,
+                'resourceName' => $linked ? $linked->resourceName() : null,
+                'hasThumbnails' => $linked && method_exists($linked, 'hasThumbnails')
+                    ? $linked->hasThumbnails()
+                    : null,
                 'geoJSON' => json_decode(json_encode($feature->geography()), true),
             ];
         }
@@ -1195,7 +1222,6 @@ class Module extends AbstractModule
         $item = $event->getParam('entity');
         $entityManager = $itemAdapter->getEntityManager();
         $featuresAdapter = $itemAdapter->getAdapter('mapping_features');
-        $retainFeatureIds = [];
 
         $existingFeatures = [];
         if ($item->getId()) {
@@ -1214,12 +1240,17 @@ class Module extends AbstractModule
                     // This feature belongs to another item. Ignore it.
                     continue;
                 }
+                // Deletion is explicit to preserve a feature absent from
+                // the request.
+                if (!empty($featureData['o:delete'])) {
+                    $entityManager->remove($existingFeatures[$featureData['o:id']]);
+                    continue;
+                }
                 $subRequest = new \Omeka\Api\Request('update', 'mapping_features');
                 $subRequest->setId($featureData['o:id']);
                 $subRequest->setContent($featureData);
                 $feature = $featuresAdapter->findEntity($featureData['o:id'], $subRequest);
                 $featuresAdapter->hydrateEntity($subRequest, $feature, new \Omeka\Stdlib\ErrorStore);
-                $retainFeatureIds[] = $feature->getId();
             } else {
                 $subRequest = new \Omeka\Api\Request('create', 'mapping_features');
                 $subRequest->setContent($featureData);
@@ -1227,13 +1258,6 @@ class Module extends AbstractModule
                 $feature->setItem($item);
                 $featuresAdapter->hydrateEntity($subRequest, $feature, new \Omeka\Stdlib\ErrorStore);
                 $entityManager->persist($feature);
-            }
-        }
-
-        // Delete existing features not passed in the request.
-        foreach ($existingFeatures as $existingFeatureId => $existingFeature) {
-            if (!in_array($existingFeatureId, $retainFeatureIds)) {
-                $entityManager->remove($existingFeature);
             }
         }
     }

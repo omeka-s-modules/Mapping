@@ -19,10 +19,14 @@ $this->headScript()->appendFile($this->assetUrl('js/control.default-view.js', 'M
 $mapping = null;
 $features = [];
 $itemMedia = [];
+$itemDigitalObjects = [];
 if (isset($item)) {
     $mapping = $this->api()->searchOne('mappings', ['item_id' => $item->id()])->getContent();
     $features = $this->api()->search('mapping_features', ['item_id' => $item->id()])->getContent();
     $itemMedia = $item->media();
+    if ($this->getHelperPluginManager()->has('digitalObjectInline')) {
+        $itemDigitalObjects = $this->digitalObjectInline($item) ?: [];
+    }
 }
 ?>
 <fieldset id="mapping-section" class="section">
@@ -48,6 +52,18 @@ if (isset($item)) {
                 data-media-title="<?php echo $this->escapeHtml($media->displayTitle()); ?>">
             <img src="<?php echo $this->escapeHtml($media->thumbnailUrl('medium')); ?>"
                 title="<?php echo $this->escapeHtml($media->displayTitle()); ?>">
+        </label>
+        <?php endif; ?>
+        <?php endforeach; ?>
+        <?php foreach ($itemDigitalObjects as $do): ?>
+        <?php if ($do->hasThumbnails()): ?>
+        <label style="cursor:pointer;">
+            <input type="radio" class="mapping-feature-image-select" name="feature-image" style="display:none;"
+                value="<?php echo $this->escapeHtml($do->id()); ?>"
+                data-media-thumbnail-url="<?php echo $this->escapeHtml($do->thumbnailUrl('medium')); ?>"
+                data-media-title="<?php echo $this->escapeHtml($do->displayTitle()); ?>">
+            <img src="<?php echo $this->escapeHtml($do->thumbnailUrl('medium')); ?>"
+                title="<?php echo $this->escapeHtml($do->displayTitle()); ?>">
         </label>
         <?php endif; ?>
         <?php endforeach; ?>

@@ -37,14 +37,36 @@ class MappingFeatureAdapter extends AbstractEntityAdapter
             $item = $this->getAdapter('items')->findEntity($data['o:item']['o:id']);
             $entity->setItem($item);
         }
-        if ($this->shouldHydrate($request, 'o:media')
+        // Accept either a Median, a DigitalObject, or a generic o:resource.
+        $resourceRef = null;
+        if ($this->shouldHydrate($request, 'o:digital_object')
+            && isset($data['o:digital_object']['o:id'])
+            && is_numeric($data['o:digital_object']['o:id'])
+        ) {
+            $resourceRef = ['adapter' => 'digital_objects', 'id' => $data['o:digital_object']['o:id']];
+        } elseif ($this->shouldHydrate($request, 'o:resource')
+            && isset($data['o:resource']['o:id'])
+            && is_numeric($data['o:resource']['o:id'])
+        ) {
+            $resourceRef = ['adapter' => 'resources', 'id' => $data['o:resource']['o:id']];
+        } elseif ($this->shouldHydrate($request, 'o:media')
             && isset($data['o:media']['o:id'])
             && is_numeric($data['o:media']['o:id'])
         ) {
-            $media = $this->getAdapter('media')->findEntity($data['o:media']['o:id']);
-            $entity->setMedia($media);
-        } else {
-            $entity->setMedia(null);
+            $resourceRef = ['adapter' => 'media', 'id' => $data['o:media']['o:id']];
+        }
+        if ($resourceRef) {
+            try {
+                $resource = $this->getAdapter($resourceRef['adapter'])->findEntity($resourceRef['id']);
+                $entity->setResource($resource);
+            } catch (\Omeka\Api\Exception\NotFoundException $e) {
+                $entity->setResource(null);
+            }
+        } elseif ($this->shouldHydrate($request, 'o:media')
+            || $this->shouldHydrate($request, 'o:digital_object')
+            || $this->shouldHydrate($request, 'o:resource')
+        ) {
+            $entity->setResource(null);
         }
         if ($this->shouldHydrate($request, 'o:label')) {
             $entity->setLabel($request->getValue('o:label'));
@@ -113,20 +135,27 @@ class MappingFeatureAdapter extends AbstractEntityAdapter
                 );
             }
         }
-        if (isset($query['media_id'])) {
-            $media = $query['media_id'];
-            if (!is_array($media)) {
-                $media = [$media];
+        $resourceIds = [];
+        foreach (['media_id', 'resource_id', 'digital_object_id'] as $key) {
+            if (!isset($query[$key])) {
+                continue;
             }
-            $media = array_filter($media, 'is_numeric');
-
-            if ($media) {
-                $mediaAlias = $this->createAlias();
-                $qb->innerJoin(
-                    'omeka_root.media', $mediaAlias,
-                    'WITH', $qb->expr()->in("$mediaAlias.id", $this->createNamedParameter($qb, $media))
-                );
+            $values = $query[$key];
+            if (!is_array($values)) {
+                $values = [$values];
             }
+            foreach ($values as $v) {
+                if (is_numeric($v)) {
+                    $resourceIds[] = (int) $v;
+                }
+            }
+        }
+        if ($resourceIds) {
+            $resourceAlias = $this->createAlias();
+            $qb->innerJoin(
+                'omeka_root.resource', $resourceAlias,
+                'WITH', $qb->expr()->in("$resourceAlias.id", $this->createNamedParameter($qb, array_values(array_unique($resourceIds))))
+            );
         }
         if (isset($query['item_set_id']) && is_numeric($query['item_set_id'])) {
             $itemAlias = $this->createAlias();

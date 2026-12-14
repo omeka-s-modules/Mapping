@@ -5,6 +5,7 @@ use LongitudeOne\Spatial\PHP\Types\Geography\GeographyInterface;
 use Omeka\Entity\AbstractEntity;
 use Omeka\Entity\Item;
 use Omeka\Entity\Media;
+use Omeka\Entity\Resource;
 
 /**
  * @Entity
@@ -35,15 +36,21 @@ class MappingFeature extends AbstractEntity
     protected $item;
 
     /**
+     * The linked resource may be a Media or a DigitalObject, so linked with
+     * table resource, and any other type is managed.
+     * Keep name media_id for compability.
+     *
      * @ManyToOne(
-     *     targetEntity="Omeka\Entity\Media",
+     *     targetEntity="Omeka\Entity\Resource",
      * )
      * @JoinColumn(
+     *     name="resource_id",
+     *     referencedColumnName="id",
      *     nullable=true,
      *     onDelete="SET NULL"
      * )
      */
-    protected $media;
+    protected $resource;
 
     /**
      * @Column(
@@ -74,14 +81,34 @@ class MappingFeature extends AbstractEntity
         return $this->item;
     }
 
-    public function setMedia(?Media $media)
+    public function setResource(?Resource $resource): void
     {
-        $this->media = $media;
+        $this->resource = $resource;
     }
 
+    public function getResource(): ?Resource
+    {
+        return $this->resource;
+    }
+
+    /**
+     * @deprecated Use setResource(). Kept for backward compatibility.
+     */
+    public function setMedia(?Media $media)
+    {
+        $this->resource = $media;
+    }
+
+    /**
+     * @deprecated Use getResource().
+     *
+     * Return the linked resource only when it is a media.
+     */
     public function getMedia()
     {
-        return $this->media;
+        return $this->resource instanceof Media
+            ? $this->resource
+            : null;
     }
 
     public function setLabel(?string $label)
