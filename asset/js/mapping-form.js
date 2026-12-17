@@ -282,10 +282,11 @@ map.on('geosearch/showlocation', function(e) {
 
 // Switching sections changes map dimensions, so make the necessary adjustments.
 $('#mapping-section').on('o:section-opened', function(e) {
-    $('#content').one('transitionend', function(e) {
-        map.invalidateSize();
-        setView();
-    });
+    Promise.all(document.getElementById('content').getAnimations().map((anim) => anim.finished))
+        .then(function(e) {
+            map.invalidateSize();
+            setView();
+        });
 });
 
 // Handle updating corresponding form input when updating a feature label.
