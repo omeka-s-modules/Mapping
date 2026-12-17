@@ -25,8 +25,7 @@ if (isset($item)) {
     $itemMedia = $item->media();
 }
 ?>
-<fieldset id="mapping-section" class="section">
-    <legend id="mapping-legend"><?php echo $this->translate('Mapping'); ?></legend>
+<fieldset id="mapping-section" class="section" aria-labelledby="mapping-section-label">
     <div id="mapping-map" style="height:700px;" aria-label="<?php echo $this->translate('Edit item map features'); ?>"
         data-mapping="<?php echo $this->escapeHtml(json_encode($mapping)); ?>"
         data-features="<?php echo $this->escapeHtml(json_encode($features)); ?>"
