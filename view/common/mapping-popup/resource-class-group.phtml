@@ -3,7 +3,7 @@ $resourceClass = $this->api()->read('resource_classes', $group['resource_class_i
 $itemSet = $group['item_set_id'] ? $this->api()->read('item_sets', $group['item_set_id'])->getContent() : null;
 ?>
 <span class="group-type"><?php echo $this->translate('Class'); ?></span>
-<span class="group-value"><?php echo $resourceClass->label(); ?></span>
+<span class="group-value"><?php echo $this->escapeHtml($resourceClass->label()); ?></span>
 <?php
     echo $this->partial('common/mapping-popup/group-filters.phtml', [
         'itemSet' => $itemSet

@@ -27,6 +27,21 @@ class MappingFeatureAdapter extends AbstractEntityAdapter
         return 'Mapping\Entity\MappingFeature';
     }
 
+    protected function authorize(EntityInterface $entity, $privilege)
+    {
+        parent::authorize($entity, $privilege);
+        // A feature is part of its item, so whoever adds, changes, or deletes
+        // one must be allowed to update the item.
+        $item = $entity->getItem();
+        if ($item && Request::READ !== $privilege) {
+            // Load the item before the check. An item that is not loaded yet
+            // would load in the middle of the check, and loading makes a
+            // permission check of its own that disturbs the first one.
+            $this->getEntityManager()->initializeObject($item);
+            parent::authorize($item, 'update');
+        }
+    }
+
     public function hydrate(Request $request, EntityInterface $entity,
         ErrorStore $errorStore
     ) {
@@ -36,6 +51,8 @@ class MappingFeatureAdapter extends AbstractEntityAdapter
         ) {
             $item = $this->getAdapter('items')->findEntity($data['o:item']['o:id']);
             $entity->setItem($item);
+            // The item was not known when core authorized this request.
+            $this->authorize($entity, Request::CREATE);
         }
         if ($this->shouldHydrate($request, 'o:media')
             && isset($data['o:media']['o:id'])
@@ -157,7 +174,7 @@ class MappingFeatureAdapter extends AbstractEntityAdapter
     {
         // Get the address' latitude and longitude from OpenStreetMap.
         $client = $this->getServiceLocator()->get('Omeka\HttpClient')
-            ->setUri('http://nominatim.openstreetmap.org/search')
+            ->setUri('https://nominatim.openstreetmap.org/search')
             ->setParameterGet([
                 'q' => $address,
                 'format' => 'json',

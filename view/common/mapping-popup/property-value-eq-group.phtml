@@ -3,8 +3,8 @@ $property = $group['property_id'] ? $this->api()->read('properties', $group['pro
 $itemSet = $group['item_set_id'] ? $this->api()->read('item_sets', $group['item_set_id'])->getContent() : null;
 $resourceClass = $group['resource_class_id'] ? $this->api()->read('resource_classes', $group['resource_class_id'])->getContent() : null;
 ?>
-<span class="group-type"><?php echo sprintf($this->translate('%s is exactly'), $property ? $property->label() : $this->translate('[Any property]')); ?></span>
-<span class="group-value"><?php echo $group['value']; ?></span>
+<span class="group-type"><?php echo $this->escapeHtml(sprintf($this->translate('%s is exactly'), $property ? $property->label() : $this->translate('[Any property]'))); ?></span>
+<span class="group-value"><?php echo $this->escapeHtml($group['value']); ?></span>
 <?php
     echo $this->partial('common/mapping-popup/group-filters.phtml', [
         'itemSet' => $itemSet,
@@ -18,6 +18,6 @@ $resourceClass = $group['resource_class_id'] ? $this->api()->read('resource_clas
         'itemSet' => $itemSet,
         'resourceClass' => $resourceClass,
         'groupLabel' => sprintf($this->translate('%s is exactly'), $property ? $property->label() : $this->translate('[Any property]')),
-        'groupValue' => $group['value'],
+        'groupValue' => $this->escapeHtml($group['value']),
     ]);
 ?>

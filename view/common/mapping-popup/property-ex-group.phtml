@@ -3,7 +3,7 @@ $property = $this->api()->read('properties', $group['property_id'])->getContent(
 $itemSet = $group['item_set_id'] ? $this->api()->read('item_sets', $group['item_set_id'])->getContent() : null;
 $resourceClass = $group['resource_class_id'] ? $this->api()->read('resource_classes', $group['resource_class_id'])->getContent() : null;
 ?>
-<span class="group-type"><?php echo sprintf($this->translate('%s has any value'), $property->label()); ?></span>
+<span class="group-type"><?php echo $this->escapeHtml(sprintf($this->translate('%s has any value'), $property->label())); ?></span>
 <?php
     echo $this->partial('common/mapping-popup/group-filters.phtml', [
         'itemSet' => $itemSet,

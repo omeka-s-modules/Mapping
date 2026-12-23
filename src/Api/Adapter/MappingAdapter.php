@@ -24,6 +24,21 @@ class MappingAdapter extends AbstractEntityAdapter
         return 'Mapping\Entity\Mapping';
     }
 
+    protected function authorize(EntityInterface $entity, $privilege)
+    {
+        parent::authorize($entity, $privilege);
+        // An item's map bounds are part of the item, so whoever adds, changes,
+        // or deletes them must be allowed to update the item.
+        $item = $entity->getItem();
+        if ($item && Request::READ !== $privilege) {
+            // Load the item before the check. An item that is not loaded yet
+            // would load in the middle of the check, and loading makes a
+            // permission check of its own that disturbs the first one.
+            $this->getEntityManager()->initializeObject($item);
+            parent::authorize($item, 'update');
+        }
+    }
+
     public function hydrate(Request $request, EntityInterface $entity,
         ErrorStore $errorStore
     ) {
@@ -33,6 +48,8 @@ class MappingAdapter extends AbstractEntityAdapter
         ) {
             $item = $this->getAdapter('items')->findEntity($data['o:item']['o:id']);
             $entity->setItem($item);
+            // The item was not known when core authorized this request.
+            $this->authorize($entity, Request::CREATE);
         }
         if ($this->shouldHydrate($request, 'o-module-mapping:bounds')) {
             $entity->setBounds($request->getValue('o-module-mapping:bounds'));

@@ -4,7 +4,7 @@ $resource = $this->api()->read('resources', $group['resource_id'])->getContent()
 $itemSet = $group['item_set_id'] ? $this->api()->read('item_sets', $group['item_set_id'])->getContent() : null;
 $resourceClass = $group['resource_class_id'] ? $this->api()->read('resource_classes', $group['resource_class_id'])->getContent() : null;
 ?>
-<span class="group-type"><?php echo sprintf($this->translate('%s is'), $property ? $property->label() : $this->translate('[Any property]')); ?></span>
+<span class="group-type"><?php echo $this->escapeHtml(sprintf($this->translate('%s is'), $property ? $property->label() : $this->translate('[Any property]'))); ?></span>
 <span class="group-value"><?php echo $resource->linkPretty(); ?></span>
 <?php
     echo $this->partial('common/mapping-popup/group-filters.phtml', [

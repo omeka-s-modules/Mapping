@@ -165,7 +165,11 @@ function MappingBlock(mapDiv, timelineDiv) {
                     map.addLayer(overlayLayer);
                     handleOpacityControl(overlayLayer, overlayData.label);
                 }
-                groupedLayers.addOverlay(overlayLayer, overlayData.label, 'Overlays');
+                // The layer control adds a layer's name to the page as HTML, so
+                // give it the label escaped, and keep the label as typed for
+                // the opacity control.
+                overlayLayer.mappingOverlayLabel = overlayData.label;
+                groupedLayers.addOverlay(overlayLayer, $('<span>').text(overlayData.label).html(), 'Overlays');
             }
         }
     }
@@ -173,7 +177,7 @@ function MappingBlock(mapDiv, timelineDiv) {
 
     // Handle the overlay opacity control.
     map.on('overlayadd', function(e) {
-        handleOpacityControl(e.layer, e.name);
+        handleOpacityControl(e.layer, e.layer.mappingOverlayLabel);
     });
 
     // Set the scroll wheel zoom behavior.
