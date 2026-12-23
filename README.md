@@ -16,7 +16,7 @@ See the [Omeka S developer documentation](https://omeka.org/s/docs/developer/mod
  
 Most of the module works on any database Omeka S supports. The "Map by Groups" page block additionally requires MySQL 8.0.24+ or MariaDB 12.0.1+, for the `ST_COLLECT` spatial function. On earlier versions the block reports the requirement when you configure it, and displays nothing on the page.
 
-## Copyright
+# Copyright
 
 Mapping is Copyright © 2016-present Corporation for Digital Scholarship, Vienna,
 Virginia, USA http://digitalscholar.org

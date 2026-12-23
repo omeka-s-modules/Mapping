@@ -1,0 +1,862 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Martin Slavík <martin.d.slavik@gmail.com>, 2026
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 19:26-0500\n"
+"PO-Revision-Date: 2017-09-14 20:15+0000\n"
+"Last-Translator: Martin Slavík <martin.d.slavik@gmail.com>, 2026\n"
+"Language-Team: Czech (https://app.transifex.com/omeka/teams/14184/cs/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: cs\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
+
+#: Module.php:550 src/StaticSiteExport/NavigationLink/Mapping.php:19
+msgid "Map browse"
+msgstr "Procházení mapy"
+
+#: Module.php:985 view/common/csv-import/mapping.phtml:3
+#: view/common/csv-import/mapping.phtml:6
+msgid "Mapping"
+msgstr "Mapování"
+
+#: Module.php:1036
+msgid "Map feature presence"
+msgstr "Výskyt mapových prvků"
+
+#: Module.php:1037
+#: view/common/advanced-search/mapping-item-feature-presence.phtml:5
+msgid "Has map features"
+msgstr "Má mapové prvky"
+
+#: Module.php:1037
+#: view/common/advanced-search/mapping-item-feature-presence.phtml:6
+msgid "Has no map features"
+msgstr "Nemá mapové prvky"
+
+#: Module.php:1044
+msgid "Geographic location"
+msgstr "Geografická poloha"
+
+#: src/Collecting/FormPromptMap.php:30
+msgid "Enter a marker label"
+msgstr "Zadejte popisek značky"
+
+#: src/Site/BlockLayout/MapGroups.php:79
+#, php-format
+msgid ""
+"This block requires MySQL 8.0.24+ or MariaDB 12.0.1+. Your database version "
+"is %s."
+msgstr ""
+"Tento blok vyžaduje MySQL 8.0.24+ nebo MariaDB 12.0.1+. Vaše verze databáze "
+"je %s."
+
+#: src/View/Helper/FormDefaultBounds.php:32
+msgid "Default bounds"
+msgstr "Výchozí ohraničení"
+
+#: view/common/advanced-search/mapping-item-feature-presence.phtml:3
+msgid "Search by map feature presence"
+msgstr "Hledat podle výskytu mapových prvků"
+
+#: view/common/advanced-search/mapping-item-feature-presence.phtml:8
+msgid "Select map feature presence…"
+msgstr "Vyberte výskyt mapových prvků…"
+
+#: view/common/advanced-search/mapping-item-geographic-location.phtml:5
+msgid "Address"
+msgstr "Adresa"
+
+#: view/common/advanced-search/mapping-item-geographic-location.phtml:9
+msgid "Radius"
+msgstr "Poloměr"
+
+#: view/common/advanced-search/mapping-item-geographic-location.phtml:14
+msgid "Unit"
+msgstr "Jednotka"
+
+#: view/common/advanced-search/mapping-item-geographic-location.phtml:16
+msgid "Kilometers"
+msgstr "Kilometry"
+
+#: view/common/advanced-search/mapping-item-geographic-location.phtml:17
+msgid "Miles"
+msgstr "Míle"
+
+#: view/common/advanced-search/mapping-item-geographic-location.phtml:27
+msgid "Search by geographic location"
+msgstr "Hledat podle geografické polohy"
+
+#: view/common/batch-update/mapping-copy-coordinates.phtml:6
+msgid "Order"
+msgstr "Pořadí"
+
+#: view/common/batch-update/mapping-copy-coordinates.phtml:10
+msgid "Delimiter"
+msgstr "Oddělovač"
+
+#: view/common/batch-update/mapping-copy-coordinates.phtml:21
+msgid "Assign media to marker?"
+msgstr "Přiřadit médium ke značce?"
+
+#: view/common/batch-update/mapping-update-features.phtml:2
+msgid "Media image"
+msgstr "Obrázek média"
+
+#: view/common/batch-update/mapping-update-features.phtml:7
+msgid "Label source"
+msgstr "Zdroj popisku"
+
+#: view/common/block-layout/mapping-block-form/default-view.phtml:1
+msgid "Default View"
+msgstr "Výchozí zobrazení"
+
+#: view/common/block-layout/mapping-block-form/default-view.phtml:5
+#, php-format
+msgid ""
+"Set the default view using the in-map controls. The current zoom level is "
+"%s."
+msgstr ""
+"Nastavte výchozí zobrazení pomocí ovládacích prvků v mapě. Aktuální úroveň "
+"přiblížení je %s."
+
+#: view/common/block-layout/mapping-block-form/default-view.phtml:8
+msgid "Set default map view"
+msgstr "Nastavit výchozí zobrazení mapy"
+
+#: view/common/block-layout/mapping-block-form/groups.phtml:1
+msgid "Groups"
+msgstr "Skupiny"
+
+#: view/common/block-layout/mapping-block-form/overlays.phtml:16
+msgid "Overlays"
+msgstr "Překryvné vrstvy"
+
+#: view/common/block-layout/mapping-block-form/overlays.phtml:20
+msgid ""
+"Add, edit, and delete overlays below. You may check which overlay you want "
+"open by default."
+msgstr ""
+"Níže můžete přidávat, upravovat a mazat překryvné vrstvy. Můžete zaškrtnout,"
+" která vrstva má být ve výchozím stavu zapnutá."
+
+#: view/common/block-layout/mapping-block-form/overlays.phtml:33
+msgid "Save overlay"
+msgstr "Uložit překryvnou vrstvu"
+
+#: view/common/block-layout/mapping-block-form/timeline.phtml:1
+msgid "Timeline"
+msgstr "Časová osa"
+
+#: view/common/csv-import/mapping.phtml:7
+msgid "Select below"
+msgstr "Vyberte níže"
+
+#: view/common/csv-import/mapping.phtml:8
+msgid "Latitude"
+msgstr "Zeměpisná šířka"
+
+#: view/common/csv-import/mapping.phtml:9
+msgid "Longitude"
+msgstr "Zeměpisná délka"
+
+#: view/common/csv-import/mapping.phtml:10
+msgid "Latitude/Longitude"
+msgstr "Zeměpisná šířka/délka"
+
+#: view/common/csv-import/mapping.phtml:11
+msgid "Default Bounds (sw_lng,sw_lat,ne_lng,ne_lat)"
+msgstr "Výchozí ohraničení (sw_lng,sw_lat,ne_lng,ne_lat)"
+
+#: view/common/mapping-item-form.phtml:29
+msgid "Edit item map features"
+msgstr "Upravit mapové prvky položky"
+
+#: view/common/mapping-item-form.phtml:38
+msgid "Close Me"
+msgstr "Zavřít"
+
+#: view/common/mapping-item-form.phtml:39
+msgid "Feature image"
+msgstr "Obrázek prvku"
+
+#: view/common/mapping-item-form.phtml:40
+msgid "No Image"
+msgstr "Bez obrázku"
+
+#: view/common/mapping-item-form.phtml:61
+msgid "Feature label"
+msgstr "Popisek prvku"
+
+#: view/common/mapping-item-form.phtml:64
+msgid "Select feature image"
+msgstr "Vybrat obrázek prvku"
+
+#: view/common/mapping-popup/property-ex-group.phtml:6
+#: view/common/mapping-popup/property-ex-group.phtml:19
+#, php-format
+msgid "%s has any value"
+msgstr "%s má libovolnou hodnotu"
+
+#: view/common/mapping-popup/property-value-eq-group.phtml:6
+#: view/common/mapping-popup/property-value-eq-group.phtml:20
+#, php-format
+msgid "%s is exactly"
+msgstr "%s je přesně"
+
+#: view/common/mapping-popup/property-value-in-group.phtml:6
+#: view/common/mapping-popup/property-value-in-group.phtml:20
+#, php-format
+msgid "%s contains"
+msgstr "%s obsahuje"
+
+#: view/common/mapping-popup/property-value-res-group.phtml:7
+#, php-format
+msgid "%s is"
+msgstr "%s je"
+
+#: view/common/navigation-link-form/mapping-map-browse.phtml:16
+msgid "Basemap provider"
+msgstr "Poskytovatel podkladové mapy"
+
+#: view/mapping/site/index/browse.phtml:34
+msgid "Search Map"
+msgstr "Hledat na mapě"
+
+#: src/Collecting/PromptMap.php:26
+msgid "You must select a location on the map."
+msgstr "Musíte vybrat místo na mapě."
+
+#: src/Api/Adapter/MappingAdapter.php:62
+msgid "A mapping zone must have an item."
+msgstr "Mapovací zóna musí mít přiřazenu položku."
+
+#: src/Api/Adapter/MappingAdapter.php:68
+msgid "Map bounds must contain four numbers separated by commas"
+msgstr "Ohraničení mapy musí obsahovat čtyři čísla oddělená čárkami"
+
+#: src/Site/BlockLayout/MapQuery.php:16
+msgid "Map by query"
+msgstr "Mapa podle dotazu"
+
+#: src/Site/BlockLayout/Map.php:16
+msgid "Map by attachments"
+msgstr "Mapa podle příloh"
+
+#: src/Site/BlockLayout/MapGroups.php:63
+msgid "Map by groups"
+msgstr "Mapa podle skupin"
+
+#: src/Form/Fieldset/DefaultViewFieldset.php:16 Module.php:944
+msgid ""
+"Select the basemap provider. The default is OpenStreetMap.Mapnik. These "
+"providers are offered AS-IS. There is no guarantee of service or speed. "
+"Basemaps needing a key or token use credentials set in global settings, and "
+"show OpenStreetMap until those are set. To help visitors with low vision, "
+"consider Esri.NatGeoWorldMap or OpenTopoMap, which have higher contrast "
+"between map features."
+msgstr ""
+"Vyberte poskytovatele podkladové mapy. Výchozím poskytovatelem je "
+"OpenStreetMap.Mapnik. Tito poskytovatelé jsou nabízeni tak, jak jsou (AS-"
+"IS). Dostupnost ani rychlost služby není zaručena. Podkladové mapy "
+"vyžadující klíč nebo token používají přihlašovací údaje nastavené v "
+"globálním nastavení a do jejich nastavení zobrazují OpenStreetMap. Pro "
+"usnadnění orientace návštěvníkům se slabším zrakem zvažte "
+"Esri.NatGeoWorldMap nebo OpenTopoMap, které mají vyšší kontrast mezi "
+"mapovými prvky."
+
+#: src/Form/Fieldset/DefaultViewFieldset.php:28 Module.php:734 Module.php:835
+msgid "Minimum zoom level"
+msgstr "Minimální úroveň přiblížení"
+
+#: src/Form/Fieldset/DefaultViewFieldset.php:29 Module.php:735
+msgid ""
+"Set the minimum zoom level down to which the map will be displayed. The "
+"default is 0."
+msgstr ""
+"Nastavte minimální úroveň přiblížení, do které se bude mapa zobrazovat. "
+"Výchozí hodnota je 0."
+
+#: src/Form/Fieldset/DefaultViewFieldset.php:42 Module.php:750 Module.php:854
+msgid "Maximum zoom level"
+msgstr "Maximální úroveň přiblížení"
+
+#: src/Form/Fieldset/DefaultViewFieldset.php:43 Module.php:751
+msgid ""
+"Set the maximum zoom level up to which the map will be displayed. The "
+"default is 19."
+msgstr ""
+"Nastavte maximální úroveň přiblížení, do které se bude mapa zobrazovat. "
+"Výchozí hodnota je 19."
+
+#: src/Form/Fieldset/DefaultViewFieldset.php:56
+msgid "Scroll wheel zoom"
+msgstr "Přibližování kolečkem myši"
+
+#: src/Form/Fieldset/DefaultViewFieldset.php:57
+msgid ""
+"Set whether users can zoom with their mouse wheel when hovering over the "
+"map, either automatically upon page load or after clicking inside the map."
+msgstr ""
+"Nastavte, zda mohou uživatelé při najetí na mapu přibližovat kolečkem myši, "
+"a to buď automaticky po načtení stránky, nebo až po kliknutí do mapy."
+
+#: src/Form/Fieldset/DefaultViewFieldset.php:60
+msgid "Disabled"
+msgstr "Zakázáno"
+
+#: src/Form/Fieldset/DefaultViewFieldset.php:61
+msgid "Disabled until map click"
+msgstr "Zakázáno do kliknutí na mapu"
+
+#: src/Form/Fieldset/TimelineFieldset.php:18
+msgid "Title headline"
+msgstr "Titulní nadpis"
+
+#: src/Form/Fieldset/TimelineFieldset.php:25
+msgid "Title text"
+msgstr "Titulní text"
+
+#: src/Form/Fieldset/TimelineFieldset.php:35
+msgid "Fly to"
+msgstr "Přelet na"
+
+#: src/Form/Fieldset/TimelineFieldset.php:36
+msgid "Select the map view to fly to when navigating between events."
+msgstr ""
+"Vyberte zobrazení mapy, na které se má pohled přesunout při přechodu mezi "
+"událostmi."
+
+#: src/Form/Fieldset/TimelineFieldset.php:37
+msgid "Default view"
+msgstr "Výchozí zobrazení"
+
+#: src/Form/Fieldset/TimelineFieldset.php:39
+msgid "Event marker, zoom 0"
+msgstr "Značka události, přiblížení 0"
+
+#: src/Form/Fieldset/TimelineFieldset.php:40
+msgid "Event marker, zoom 2"
+msgstr "Značka události, přiblížení 2"
+
+#: src/Form/Fieldset/TimelineFieldset.php:41
+msgid "Event marker, zoom 4"
+msgstr "Značka události, přiblížení 4"
+
+#: src/Form/Fieldset/TimelineFieldset.php:42
+msgid "Event marker, zoom 6"
+msgstr "Značka události, přiblížení 6"
+
+#: src/Form/Fieldset/TimelineFieldset.php:43
+msgid "Event marker, zoom 8"
+msgstr "Značka události, přiblížení 8"
+
+#: src/Form/Fieldset/TimelineFieldset.php:44
+msgid "Event marker, zoom 10"
+msgstr "Značka události, přiblížení 10"
+
+#: src/Form/Fieldset/TimelineFieldset.php:45
+msgid "Event marker, zoom 12"
+msgstr "Značka události, přiblížení 12"
+
+#: src/Form/Fieldset/TimelineFieldset.php:46
+msgid "Event marker, zoom 14"
+msgstr "Značka události, přiblížení 14"
+
+#: src/Form/Fieldset/TimelineFieldset.php:47
+msgid "Event marker, zoom 16"
+msgstr "Značka události, přiblížení 16"
+
+#: src/Form/Fieldset/TimelineFieldset.php:48
+msgid "Event marker, zoom 18"
+msgstr "Značka události, přiblížení 18"
+
+#: src/Form/Fieldset/TimelineFieldset.php:56
+msgid "Show contemporaneous events?"
+msgstr "Zobrazovat souběžné události?"
+
+#: src/Form/Fieldset/TimelineFieldset.php:57
+msgid ""
+"Check this if you want to show all events on the map that exist in the same "
+"time period as the current event (default view only)."
+msgstr ""
+"Zaškrtněte, pokud chcete na mapě zobrazit všechny události ze stejného "
+"časového období jako aktuální událost (pouze výchozí zobrazení)."
+
+#: src/Form/Fieldset/TimelineFieldset.php:64
+msgid "Timeline theme"
+msgstr "Motiv časové osy"
+
+#: src/Form/Fieldset/TimelineFieldset.php:65
+msgid "Select the TimelineJS theme."
+msgstr "Vyberte motiv TimelineJS."
+
+#: src/Form/Fieldset/TimelineFieldset.php:68
+msgid "Contrast"
+msgstr "Kontrastní"
+
+#: src/Form/Fieldset/TimelineFieldset.php:77
+msgid "Timeline navigation position"
+msgstr "Umístění navigace časové osy"
+
+#: src/Form/Fieldset/TimelineFieldset.php:78
+msgid "Select the position of the timeline navigation."
+msgstr "Vyberte umístění navigace časové osy."
+
+#: src/Form/Fieldset/TimelineFieldset.php:80
+msgid "Full width, below story slider and map"
+msgstr "Celá šířka, pod posuvníkem příběhu a mapou"
+
+#: src/Form/Fieldset/TimelineFieldset.php:81
+msgid "Full width, above story slider and map"
+msgstr "Celá šířka, nad posuvníkem příběhu a mapou"
+
+#: src/Form/Fieldset/TimelineFieldset.php:91
+msgid ""
+"Select the timestamp or interval property to use when populating the "
+"timeline."
+msgstr ""
+"Vyberte vlastnost s časovým razítkem nebo intervalem, která se použije pro "
+"naplnění časové osy."
+
+#: src/Form/Fieldset/QueryFieldset.php:16
+msgid "Attach items using this query. No query means all items."
+msgstr ""
+"Připojit položky pomocí tohoto dotazu. Bez dotazu budou vybrány všechny "
+"položky."
+
+#: src/Form/Fieldset/OverlaysFieldset.php:14
+msgid "Overlay mode"
+msgstr "Režim překryvných vrstev"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:15
+msgid "Exclusive"
+msgstr "Výlučný"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:17
+msgid "Inclusive"
+msgstr "Nevýlučný"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:28
+msgid "Overlay"
+msgstr "Překryvná vrstva"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:29
+msgid "Select overlay type"
+msgstr "Vyberte typ překryvné vrstvy"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:31
+msgid "Web Map Service (WMS)"
+msgstr "Web Map Service (WMS)"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:32
+msgid "Web Map Tile Service (WMTS)"
+msgstr "Web Map Tile Service (WMTS)"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:33
+msgid "IIIF Georeference Annotation"
+msgstr "Georeferenční anotace IIIF"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:34
+#: src/Form/Fieldset/OverlaysFieldset.php:125
+msgid "GeoJSON"
+msgstr "GeoJSON"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:65
+#: src/Form/Fieldset/OverlaysFieldset.php:178
+#: src/Form/Fieldset/WmsOverlaysFieldset.php:24
+msgid "Base URL"
+msgstr "Základní URL"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:75
+#: src/Form/Fieldset/WmsOverlaysFieldset.php:34
+msgid "Layers"
+msgstr "Vrstvy"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:76
+#: src/Form/Fieldset/WmsOverlaysFieldset.php:35
+msgid "The WMS layers, if any (comma-separated)."
+msgstr "Vrstvy WMS, pokud existují (oddělené čárkami)."
+
+#: src/Form/Fieldset/OverlaysFieldset.php:86
+#: src/Form/Fieldset/WmsOverlaysFieldset.php:45
+msgid "Styles"
+msgstr "Styly"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:87
+#: src/Form/Fieldset/WmsOverlaysFieldset.php:46
+msgid "The WMS styles, if any (comma-separated)."
+msgstr "Styly WMS, pokud existují (oddělené čárkami)."
+
+#: src/Form/Fieldset/OverlaysFieldset.php:136
+msgid "Label property key"
+msgstr "Klíč vlastnosti pro popisek"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:137
+msgid "Enter the GeoJSON property key to use for the popup label, if desired."
+msgstr ""
+"Pokud chcete, zadejte klíč vlastnosti GeoJSON pro popisek vyskakovacího "
+"okna."
+
+#: src/Form/Fieldset/OverlaysFieldset.php:147
+msgid "Comment property key"
+msgstr "Klíč vlastnosti pro komentář"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:148
+msgid ""
+"Enter the GeoJSON property key to use for the popup comment, if desired."
+msgstr ""
+"Pokud chcete, zadejte klíč vlastnosti GeoJSON pro komentář vyskakovacího "
+"okna."
+
+#: src/Form/Fieldset/OverlaysFieldset.php:158
+msgid "Show GeoJSON property list?"
+msgstr "Zobrazit seznam vlastností GeoJSON?"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:159
+msgid "Do you want to show all the available GeoJSON properties in the popup?"
+msgstr ""
+"Chcete ve vyskakovacím okně zobrazit všechny dostupné vlastnosti GeoJSON?"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:188
+msgid "Layer"
+msgstr "Vrstva"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:198
+msgid "Tile matrix set"
+msgstr "Sada matic dlaždic"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:208
+msgid "Style"
+msgstr "Styl"
+
+#: src/Form/Fieldset/OverlaysFieldset.php:209
+msgid "The WMTS style. Defaults to \"default\"."
+msgstr "Styl WMTS. Výchozí hodnota je „default“."
+
+#: src/Form/Fieldset/GroupsFieldset.php:10
+#: src/Form/Fieldset/GroupsFieldset.php:84
+msgid "Resource classes"
+msgstr "Třídy zdrojů"
+
+#: src/Form/Fieldset/GroupsFieldset.php:11
+msgid "Property values (is exactly)"
+msgstr "Hodnoty vlastností (je přesně)"
+
+#: src/Form/Fieldset/GroupsFieldset.php:12
+msgid "Property values (contains)"
+msgstr "Hodnoty vlastností (obsahuje)"
+
+#: src/Form/Fieldset/GroupsFieldset.php:13
+msgid "Property values (is resource with ID)"
+msgstr "Hodnoty vlastností (je zdroj s ID)"
+
+#: src/Form/Fieldset/GroupsFieldset.php:14
+msgid "Properties (has any value)"
+msgstr "Vlastnosti (má libovolnou hodnotu)"
+
+#: src/Form/Fieldset/GroupsFieldset.php:24
+msgid "Select a type…"
+msgstr "Vyberte typ…"
+
+#: src/Form/Fieldset/GroupsFieldset.php:35
+msgid "Feature type"
+msgstr "Typ prvku"
+
+#: src/Form/Fieldset/GroupsFieldset.php:38
+msgid "Polygon"
+msgstr "Polygon"
+
+#: src/Form/Fieldset/GroupsFieldset.php:39
+msgid "Point"
+msgstr "Bod"
+
+#: src/Form/Fieldset/GroupsFieldset.php:59
+msgid "Filter by resource class"
+msgstr "Filtrovat podle třídy zdroje"
+
+#: src/Form/Fieldset/GroupsFieldset.php:64
+msgid "Select resource class"
+msgstr "Vyberte třídu zdroje"
+
+#: src/Form/Fieldset/GroupsFieldset.php:90
+msgid "Select resource classes"
+msgstr "Vyberte třídy zdrojů"
+
+#: src/Form/Fieldset/GroupsFieldset.php:123
+msgid ""
+"<p>Enter the values, separated by new lines. The format of each value "
+"depends on the query type:</p><ul><li>\"Is exactly\": enter a value that is "
+"an exact match to the property value.</li><li>\"Contains\": enter a value "
+"that matches any part of the property value.</li><li>\"Is resource with "
+"ID\": enter the resource ID (item, item set, media).</li></ul>"
+msgstr ""
+"<p>Zadejte hodnoty oddělené novým řádkem. Formát každé hodnoty závisí na "
+"typu dotazu:</p><ul><li>„Je přesně“: zadejte hodnotu, která se přesně "
+"shoduje s hodnotou vlastnosti.</li><li>„Obsahuje“: zadejte hodnotu, která "
+"odpovídá libovolné části hodnoty vlastnosti.</li><li>„Je zdroj s ID“: "
+"zadejte ID zdroje (položka, sada položek, médium).</li></ul>"
+
+#: src/Form/Element/UpdateFeatures.php:27
+msgid "[Remove label]"
+msgstr "[Odebrat popisek]"
+
+#: src/Form/Element/UpdateFeatures.php:31
+msgid "Select label property"
+msgstr "Vyberte vlastnost popisku"
+
+#: src/Form/Element/UpdateFeatures.php:38
+msgid "Assigned media"
+msgstr "Přiřazené médium"
+
+#: src/Form/Element/UpdateFeatures.php:44
+msgid "[Unassign media]"
+msgstr "[Zrušit přiřazení média]"
+
+#: src/Form/Element/CopyCoordinates.php:30
+msgid "Copy from one item property containing both latitude and longitude"
+msgstr ""
+"Kopírovat z jedné vlastnosti položky obsahující zeměpisnou šířku i délku"
+
+#: src/Form/Element/CopyCoordinates.php:31
+msgid "Copy from two item properties, one latitude and the other longitude"
+msgstr ""
+"Kopírovat ze dvou vlastností položky (jedna pro šířku, druhá pro délku)"
+
+#: src/Form/Element/CopyCoordinates.php:32
+msgid "Copy from one media property containing both latitude and longitude"
+msgstr ""
+"Kopírovat z jedné vlastnosti média obsahující zeměpisnou šířku i délku"
+
+#: src/Form/Element/CopyCoordinates.php:33
+msgid "Copy from two media properties, one latitude and the other longitude"
+msgstr "Kopírovat ze dvou vlastností média (jedna pro šířku, druhá pro délku)"
+
+#: src/Form/Element/CopyCoordinates.php:47
+msgid "Select latitude property"
+msgstr "Vyberte vlastnost pro zeměpisnou šířku"
+
+#: src/Form/Element/CopyCoordinates.php:54
+msgid "Select longitude property"
+msgstr "Vyberte vlastnost pro zeměpisnou délku"
+
+#: src/Form/Element/CopyCoordinates.php:59
+msgid "Latitude Longitude"
+msgstr "Zeměpisná šířka – délka"
+
+#: src/Form/Element/CopyCoordinates.php:60
+msgid "Longitude Latitude"
+msgstr "Zeměpisná délka – šířka"
+
+#: src/Form/Element/CopyCoordinates.php:65
+msgid "Comma [,]"
+msgstr "Čárka [,]"
+
+#: src/Form/Element/CopyCoordinates.php:66
+msgid "Space [ ]"
+msgstr "Mezera [ ]"
+
+#: src/Form/Element/CopyCoordinates.php:67
+msgid "Slash [/]"
+msgstr "Lomítko [/]"
+
+#: src/Form/Element/CopyCoordinates.php:68
+msgid "Colon [:]"
+msgstr "Dvojtečka [:]"
+
+#: view/common/navigation-link-form/mapping-map-browse.phtml:11 Module.php:685
+#: Module.php:945
+msgid "[Default provider]"
+msgstr "[Výchozí poskytovatel]"
+
+#: config/module.config.php:143
+msgid "Select a group"
+msgstr "Vyberte skupinu"
+
+#: config/module.config.php:144
+msgid "Return to groups"
+msgstr "Zpět na skupiny"
+
+#: config/module.config.php:145
+msgid "Type a place, then press Enter"
+msgstr "Zadejte místo a stiskněte Enter"
+
+#: config/module.config.php:146
+msgid "No places found"
+msgstr "Nebyla nalezena žádná místa"
+
+#: Module.php:91
+msgid "CARTO (requires an API key)"
+msgstr "CARTO (vyžaduje klíč API)"
+
+#: Module.php:92
+msgid "Géoportail (detailed for France only)"
+msgstr "Géoportail (podrobné pouze pro Francii)"
+
+#: Module.php:93
+msgid "Mapbox (requires an access token)"
+msgstr "Mapbox (vyžaduje přístupový token)"
+
+#: Module.php:94
+msgid "Stamen (requires a Stadia account)"
+msgstr "Stamen (vyžaduje účet Stadia)"
+
+#: Module.php:95
+msgid "TopPlusOpen (detailed for Europe only)"
+msgstr "TopPlusOpen (podrobné pouze pro Evropu)"
+
+#: Module.php:96
+msgid "USGS (detailed for the United States only)"
+msgstr "USGS (podrobné pouze pro Spojené státy)"
+
+#: Module.php:416
+msgid "Delete features"
+msgstr "Smazat prvky"
+
+#: Module.php:427
+msgid "Copy coordinates to markers"
+msgstr "Zkopírovat souřadnice do značek"
+
+#: Module.php:435
+msgid "Update features"
+msgstr "Aktualizovat prvky"
+
+#: Module.php:680
+#, php-format
+msgid ""
+"Select the basemap provider. The default is OpenStreetMap.Mapnik. These "
+"providers are offered AS-IS. There is no guarantee of service or speed. "
+"Stamen needs this installation's domain registered with a Stadia account at "
+"%s; one registration covers every site. To help visitors with low vision, "
+"consider Esri.NatGeoWorldMap or OpenTopoMap, which have higher contrast "
+"between map features."
+msgstr ""
+"Vyberte poskytovatele podkladové mapy. Výchozím poskytovatelem je "
+"OpenStreetMap.Mapnik. Tito poskytovatelé jsou nabízeni tak, jak jsou (AS-"
+"IS). Dostupnost ani rychlost služby není zaručena. Služba Stamen vyžaduje "
+"registraci domény této instalace u účtu Stadia na adrese %s; jedna "
+"registrace pokryje všechny weby. Pro usnadnění orientace návštěvníkům se "
+"slabším zrakem zvažte Esri.NatGeoWorldMap nebo OpenTopoMap, které mají vyšší"
+" kontrast mezi mapovými prvky."
+
+#: Module.php:698
+msgid "Carto API key"
+msgstr "Klíč API Carto"
+
+#: Module.php:700
+#, php-format
+msgid ""
+"Without a key, Carto watermarks every tile, so Carto basemaps show "
+"OpenStreetMap instead. Applies to every site in this installation, and is "
+"visible to anyone who views a map. Get a key at %s."
+msgstr ""
+"Bez klíče vkládá Carto vodoznak do každé dlaždice, proto podkladové mapy "
+"Carto místo toho zobrazují OpenStreetMap. Nastavení platí pro všechny weby v"
+" této instalaci a je viditelné každému, kdo si mapu zobrazí. Klíč získáte na"
+" adrese %s."
+
+#: Module.php:716
+msgid "Mapbox access token"
+msgstr "Přístupový token Mapbox"
+
+#: Module.php:718
+#, php-format
+msgid ""
+"Without a token, Mapbox serves no tiles, so the Mapbox basemap shows "
+"OpenStreetMap instead. Usage is billed to the token's account. Applies to "
+"every site in this installation, and is visible to anyone who views a map. "
+"Get a token at %s."
+msgstr ""
+"Bez tokenu Mapbox neposkytuje žádné dlaždice, proto podkladová mapa Mapbox "
+"místo toho zobrazuje OpenStreetMap. Využití se účtuje na účet přidružený k "
+"tokenu. Nastavení platí pro všechny weby v této instalaci a je viditelné "
+"každému, kdo si mapu zobrazí. Token získáte na adrese %s."
+
+#: Module.php:767
+msgid ""
+"Set the default bounds of the map by navigating to the desired view and "
+"clicking \"Set the current view as the default view\"."
+msgstr ""
+"Nastavte výchozí ohraničení mapy tak, že přejdete na požadované zobrazení a "
+"kliknete na „Nastavit aktuální zobrazení jako výchozí“."
+
+#: Module.php:819
+#, php-format
+msgid ""
+"Select the basemap provider. Leave empty to use the global setting (%s). "
+"These providers are offered AS-IS. There is no guarantee of service or "
+"speed. Basemaps needing a key or token use credentials set in global "
+"settings, and show OpenStreetMap until those are set. To help visitors with "
+"low vision, consider Esri.NatGeoWorldMap or OpenTopoMap, which have higher "
+"contrast between map features."
+msgstr ""
+"Vyberte poskytovatele podkladové mapy. Ponechte prázdné pro použití "
+"globálního nastavení (%s). Tito poskytovatelé jsou nabízeni tak, jak jsou "
+"(AS-IS). Dostupnost ani rychlost služby není zaručena. Podkladové mapy "
+"vyžadující klíč nebo token používají přihlašovací údaje nastavené v "
+"globálním nastavení a do jejich nastavení zobrazují OpenStreetMap. Pro "
+"usnadnění orientace návštěvníkům se slabším zrakem zvažte "
+"Esri.NatGeoWorldMap nebo OpenTopoMap, které mají vyšší kontrast mezi "
+"mapovými prvky."
+
+#: Module.php:822
+msgid "[Global setting]"
+msgstr "[Globální nastavení]"
+
+#: Module.php:837
+#, php-format
+msgid ""
+"Set the minimum zoom level of the map. Leave empty to use the global setting"
+" (%s)."
+msgstr ""
+"Nastavte minimální úroveň přiblížení mapy. Ponechte prázdné pro použití "
+"globálního nastavení (%s)."
+
+#: Module.php:856
+#, php-format
+msgid ""
+"Set the maximum zoom level of the map. Leave empty to use the global setting"
+" (%s)."
+msgstr ""
+"Nastavte maximální úroveň přiblížení mapy. Ponechte prázdné pro použití "
+"globálního nastavení (%s)."
+
+#: Module.php:874
+msgid ""
+"Set the default bounds of the map by navigating to the desired view and "
+"clicking \"Set the current view as the default view\". Leave unconfigured to"
+" use the global setting."
+msgstr ""
+"Nastavte výchozí ohraničení mapy tak, že přejdete na požadované zobrazení a "
+"kliknete na „Nastavit aktuální zobrazení jako výchozí“. Ponechte nenastavené"
+" pro použití globálního nastavení."
+
+#: Module.php:909
+msgid "Add feature presence to advanced search"
+msgstr "Přidat výskyt mapových prvků do pokročilého vyhledávání"
+
+#: Module.php:920
+msgid "Add geographic location to advanced search"
+msgstr "Přidat geografickou polohu do pokročilého vyhledávání"
+
+#: Module.php:931
+msgid "Disable clustering of map features"
+msgstr "Zakázat shlukování mapových prvků"
+
+#: Module.php:932
+msgid ""
+"Map features are markers, polygons, polylines, and rectangles. Note that "
+"large features may not cluster."
+msgstr ""
+"Mapové prvky jsou značky, polygony, lomené čáry a obdélníky. Upozornění: "
+"velké prvky se nemusí shlukovat."

@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 11:20-0500\n"
+"POT-Creation-Date: 2026-12-22 19:26-0500\n"
 "PO-Revision-Date: 2017-09-14 20:15+0000\n"
 "Last-Translator: Giorgio Comai <g@giorgiocomai.eu>, 2026\n"
 "Language-Team: Italian (https://app.transifex.com/omeka/teams/14184/it/)\n"
@@ -28,7 +28,6 @@ msgstr "Esplora la mappa"
 
 #: Module.php:985 view/common/csv-import/mapping.phtml:3
 #: view/common/csv-import/mapping.phtml:6
-#: view/common/mapping-item-form.phtml:29
 msgid "Mapping"
 msgstr "Mappatura"
 
@@ -54,7 +53,7 @@ msgstr "Collocazione geografica"
 msgid "Enter a marker label"
 msgstr "Inserisci un'etichetta per l'indicatore"
 
-#: src/Site/BlockLayout/MapGroups.php:78
+#: src/Site/BlockLayout/MapGroups.php:79
 #, php-format
 msgid ""
 "This block requires MySQL 8.0.24+ or MariaDB 12.0.1+. Your database version "
@@ -181,27 +180,27 @@ msgstr ""
 "Limiti predefiniti (longitudine sud-ovest, latitudine sud ovest, longitudine"
 " nord-est, latitudine nord-est)"
 
-#: view/common/mapping-item-form.phtml:30
+#: view/common/mapping-item-form.phtml:29
 msgid "Edit item map features"
 msgstr "Modifica gli oggetti della mappa del contenuto"
 
-#: view/common/mapping-item-form.phtml:39
+#: view/common/mapping-item-form.phtml:38
 msgid "Close Me"
 msgstr "Chiudi"
 
-#: view/common/mapping-item-form.phtml:40
+#: view/common/mapping-item-form.phtml:39
 msgid "Feature image"
 msgstr "Immagine dell'oggetto"
 
-#: view/common/mapping-item-form.phtml:41
+#: view/common/mapping-item-form.phtml:40
 msgid "No Image"
 msgstr "Nessuna immagine"
 
-#: view/common/mapping-item-form.phtml:62
+#: view/common/mapping-item-form.phtml:61
 msgid "Feature label"
 msgstr "Etichetta dell'oggetto"
 
-#: view/common/mapping-item-form.phtml:65
+#: view/common/mapping-item-form.phtml:64
 msgid "Select feature image"
 msgstr "Seleziona immagine dell'oggetto"
 
@@ -240,11 +239,11 @@ msgstr "Cerca sulla mappa"
 msgid "You must select a location on the map."
 msgstr "Devi selezionare una posizione sulla mappa."
 
-#: src/Api/Adapter/MappingAdapter.php:45
+#: src/Api/Adapter/MappingAdapter.php:62
 msgid "A mapping zone must have an item."
 msgstr "Una zona di mappatura deve avere un contenuto."
 
-#: src/Api/Adapter/MappingAdapter.php:51
+#: src/Api/Adapter/MappingAdapter.php:68
 msgid "Map bounds must contain four numbers separated by commas"
 msgstr ""
 "I limiti della mappa devono essere composti da quattro numeri separati da "
@@ -258,7 +257,7 @@ msgstr "Mappa sulla base di query"
 msgid "Map by attachments"
 msgstr "Mappa sulla base degli allegati"
 
-#: src/Site/BlockLayout/MapGroups.php:62
+#: src/Site/BlockLayout/MapGroups.php:63
 msgid "Map by groups"
 msgstr "Mappa per gruppi"
 

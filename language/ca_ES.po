@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 11:20-0500\n"
+"POT-Creation-Date: 2026-12-22 19:26-0500\n"
 "PO-Revision-Date: 2017-09-14 20:15+0000\n"
 "Last-Translator: Rubén Alcaraz Martínez <rubenalcarazmartinez@gmail.com>, 2026\n"
 "Language-Team: Catalan (Spain) (https://app.transifex.com/omeka/teams/14184/ca_ES/)\n"
@@ -27,7 +27,6 @@ msgstr "Consulta el mapa"
 
 #: Module.php:985 view/common/csv-import/mapping.phtml:3
 #: view/common/csv-import/mapping.phtml:6
-#: view/common/mapping-item-form.phtml:29
 msgid "Mapping"
 msgstr "Mapping"
 
@@ -53,12 +52,14 @@ msgstr "Localització geogràfica"
 msgid "Enter a marker label"
 msgstr "Etiqueta del marcador"
 
-#: src/Site/BlockLayout/MapGroups.php:78
+#: src/Site/BlockLayout/MapGroups.php:79
 #, php-format
 msgid ""
 "This block requires MySQL 8.0.24+ or MariaDB 12.0.1+. Your database version "
 "is %s."
 msgstr ""
+"Aquest bloc requereix MySQL 8.0.24 o posterior, o MariaDB 12.0.1 o "
+"posterior. La versió de la vostra base de dades és %s."
 
 #: src/View/Helper/FormDefaultBounds.php:32
 msgid "Default bounds"
@@ -177,27 +178,27 @@ msgstr "Latitud/Longitud"
 msgid "Default Bounds (sw_lng,sw_lat,ne_lng,ne_lat)"
 msgstr "Límits predeterminats (sw_lng,sw_lat,ne_lng,ne_lat)"
 
-#: view/common/mapping-item-form.phtml:30
+#: view/common/mapping-item-form.phtml:29
 msgid "Edit item map features"
 msgstr "Edita els elements del mapa de l'ítem"
 
-#: view/common/mapping-item-form.phtml:39
+#: view/common/mapping-item-form.phtml:38
 msgid "Close Me"
 msgstr "A prop meu"
 
-#: view/common/mapping-item-form.phtml:40
+#: view/common/mapping-item-form.phtml:39
 msgid "Feature image"
 msgstr "Imatge destacada"
 
-#: view/common/mapping-item-form.phtml:41
+#: view/common/mapping-item-form.phtml:40
 msgid "No Image"
 msgstr "Sense imatge"
 
-#: view/common/mapping-item-form.phtml:62
+#: view/common/mapping-item-form.phtml:61
 msgid "Feature label"
 msgstr "Etiqueta de la característica"
 
-#: view/common/mapping-item-form.phtml:65
+#: view/common/mapping-item-form.phtml:64
 msgid "Select feature image"
 msgstr "Seleccioneu la imatge de la característica"
 
@@ -236,11 +237,11 @@ msgstr "Cerca al mapa"
 msgid "You must select a location on the map."
 msgstr "Heu de seleccionar una localització al mapa."
 
-#: src/Api/Adapter/MappingAdapter.php:45
+#: src/Api/Adapter/MappingAdapter.php:62
 msgid "A mapping zone must have an item."
 msgstr "La zona ha de comptar amb un recurs."
 
-#: src/Api/Adapter/MappingAdapter.php:51
+#: src/Api/Adapter/MappingAdapter.php:68
 msgid "Map bounds must contain four numbers separated by commas"
 msgstr ""
 "Els límits del mapa s'ha de definir amb quatre valors separats per comes."
@@ -253,7 +254,7 @@ msgstr "Mapa a partir d'una cerca"
 msgid "Map by attachments"
 msgstr "Mapa amb fitxers adjunts"
 
-#: src/Site/BlockLayout/MapGroups.php:62
+#: src/Site/BlockLayout/MapGroups.php:63
 msgid "Map by groups"
 msgstr "Mapa amb grups"
 
@@ -699,11 +700,11 @@ msgstr "Torna als grups"
 
 #: config/module.config.php:145
 msgid "Type a place, then press Enter"
-msgstr ""
+msgstr "Escriviu el nom d'un lloc i premeu Enter"
 
 #: config/module.config.php:146
 msgid "No places found"
-msgstr ""
+msgstr "No s'ha trobat cap lloc"
 
 #: Module.php:91
 msgid "CARTO (requires an API key)"

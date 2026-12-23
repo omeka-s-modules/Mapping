@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 11:20-0500\n"
+"POT-Creation-Date: 2026-12-22 19:26-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,7 +23,6 @@ msgstr ""
 
 #: Module.php:985 view/common/csv-import/mapping.phtml:3
 #: view/common/csv-import/mapping.phtml:6
-#: view/common/mapping-item-form.phtml:29
 msgid "Mapping"
 msgstr ""
 
@@ -49,7 +48,7 @@ msgstr ""
 msgid "Enter a marker label"
 msgstr ""
 
-#: src/Site/BlockLayout/MapGroups.php:78
+#: src/Site/BlockLayout/MapGroups.php:79
 #, php-format
 msgid ""
 "This block requires MySQL 8.0.24+ or MariaDB 12.0.1+. Your database version "
@@ -168,27 +167,27 @@ msgstr ""
 msgid "Default Bounds (sw_lng,sw_lat,ne_lng,ne_lat)"
 msgstr ""
 
-#: view/common/mapping-item-form.phtml:30
+#: view/common/mapping-item-form.phtml:29
 msgid "Edit item map features"
 msgstr ""
 
-#: view/common/mapping-item-form.phtml:39
+#: view/common/mapping-item-form.phtml:38
 msgid "Close Me"
 msgstr ""
 
-#: view/common/mapping-item-form.phtml:40
+#: view/common/mapping-item-form.phtml:39
 msgid "Feature image"
 msgstr ""
 
-#: view/common/mapping-item-form.phtml:41
+#: view/common/mapping-item-form.phtml:40
 msgid "No Image"
 msgstr ""
 
-#: view/common/mapping-item-form.phtml:62
+#: view/common/mapping-item-form.phtml:61
 msgid "Feature label"
 msgstr ""
 
-#: view/common/mapping-item-form.phtml:65
+#: view/common/mapping-item-form.phtml:64
 msgid "Select feature image"
 msgstr ""
 
@@ -227,11 +226,11 @@ msgstr ""
 msgid "You must select a location on the map."
 msgstr ""
 
-#: src/Api/Adapter/MappingAdapter.php:45
+#: src/Api/Adapter/MappingAdapter.php:62
 msgid "A mapping zone must have an item."
 msgstr ""
 
-#: src/Api/Adapter/MappingAdapter.php:51
+#: src/Api/Adapter/MappingAdapter.php:68
 msgid "Map bounds must contain four numbers separated by commas"
 msgstr ""
 
@@ -243,7 +242,7 @@ msgstr ""
 msgid "Map by attachments"
 msgstr ""
 
-#: src/Site/BlockLayout/MapGroups.php:62
+#: src/Site/BlockLayout/MapGroups.php:63
 msgid "Map by groups"
 msgstr ""
 
