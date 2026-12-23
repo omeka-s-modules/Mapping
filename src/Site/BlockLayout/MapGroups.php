@@ -2,6 +2,7 @@
 namespace Mapping\Site\BlockLayout;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 use Laminas\Authentication\AuthenticationService;
 use Laminas\View\Renderer\PhpRenderer;
 use Mapping\Form\BlockLayoutMapGroupsForm;
@@ -164,10 +165,10 @@ class MapGroups extends AbstractMap
         $resourceClassId = $data['groups']['filter_data']['resource_class_id'];
 
         $queryParams = [$itemSetIds, $siteId];
-        $queryTypes = [Connection::PARAM_INT_ARRAY, \PDO::PARAM_INT];
+        $queryTypes = [Connection::PARAM_INT_ARRAY, ParameterType::INTEGER];
         if ($resourceClassId) {
             $queryParams[] = $resourceClassId;
-            $queryTypes[] = \PDO::PARAM_INT;
+            $queryTypes[] = ParameterType::INTEGER;
         }
 
         $sql = sprintf('SELECT COUNT(DISTINCT item.id) AS count, item_item_set.item_set_id, %s
@@ -186,7 +187,7 @@ class MapGroups extends AbstractMap
             $resourceClassId ? 'AND resource.resource_class_id = ?' : ''
         );
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
@@ -211,10 +212,10 @@ class MapGroups extends AbstractMap
         $itemSetId = $data['groups']['filter_data']['item_set_id'];
 
         $queryParams = [$resourceClassIds, $siteId];
-        $queryTypes = [Connection::PARAM_INT_ARRAY, \PDO::PARAM_INT];
+        $queryTypes = [Connection::PARAM_INT_ARRAY, ParameterType::INTEGER];
         if ($itemSetId) {
             $queryParams[] = $itemSetId;
-            $queryTypes[] = \PDO::PARAM_INT;
+            $queryTypes[] = ParameterType::INTEGER;
         }
 
         $sql = sprintf('SELECT COUNT(DISTINCT item.id) AS count, resource.resource_class_id, %s
@@ -234,7 +235,7 @@ class MapGroups extends AbstractMap
             $itemSetId ? 'AND item_item_set.item_set_id = ?' : '',
         );
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
@@ -261,14 +262,14 @@ class MapGroups extends AbstractMap
         $resourceClassId = $data['groups']['filter_data']['resource_class_id'];
 
         $queryParams = [$values, $propertyId, $siteId];
-        $queryTypes = [Connection::PARAM_STR_ARRAY, \PDO::PARAM_INT, \PDO::PARAM_INT];
+        $queryTypes = [Connection::PARAM_STR_ARRAY, ParameterType::INTEGER, ParameterType::INTEGER];
         if ($itemSetId) {
             $queryParams[] = $itemSetId;
-            $queryTypes[] = \PDO::PARAM_INT;
+            $queryTypes[] = ParameterType::INTEGER;
         }
         if ($resourceClassId) {
             $queryParams[] = $resourceClassId;
-            $queryTypes[] = \PDO::PARAM_INT;
+            $queryTypes[] = ParameterType::INTEGER;
         }
 
         $sql = sprintf('SELECT COUNT(DISTINCT item.id) AS count, value.value, %s
@@ -293,7 +294,7 @@ class MapGroups extends AbstractMap
             $resourceClassId ? 'AND resource.resource_class_id = ?' : ''
         );
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
@@ -333,14 +334,14 @@ class MapGroups extends AbstractMap
         $unions = $queryParams = $queryTypes = [];
         foreach ($values as $value) {
             $thisQueryParams = [$value, '%' . $value . '%', $propertyId, $siteId];
-            $thisQueryTypes = [\PDO::PARAM_STR, \PDO::PARAM_STR, \PDO::PARAM_INT, \PDO::PARAM_INT];
+            $thisQueryTypes = [ParameterType::STRING, ParameterType::STRING, ParameterType::INTEGER, ParameterType::INTEGER];
             if ($itemSetId) {
                 $thisQueryParams[] = $itemSetId;
-                $thisQueryTypes[] = \PDO::PARAM_INT;
+                $thisQueryTypes[] = ParameterType::INTEGER;
             }
             if ($resourceClassId) {
                 $thisQueryParams[] = $resourceClassId;
-                $thisQueryTypes[] = \PDO::PARAM_INT;
+                $thisQueryTypes[] = ParameterType::INTEGER;
             }
             $unions[] = sprintf('SELECT COUNT(DISTINCT item.id) AS count, ? as contains_value, %s
                 FROM mapping_feature
@@ -368,7 +369,7 @@ class MapGroups extends AbstractMap
         }
         $sql = implode(' UNION ', $unions);
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
@@ -405,14 +406,14 @@ class MapGroups extends AbstractMap
         $resourceClassId = $data['groups']['filter_data']['resource_class_id'];
 
         $queryParams = [$values, $propertyId, $siteId];
-        $queryTypes = [Connection::PARAM_INT_ARRAY, \PDO::PARAM_INT, \PDO::PARAM_INT];
+        $queryTypes = [Connection::PARAM_INT_ARRAY, ParameterType::INTEGER, ParameterType::INTEGER];
         if ($itemSetId) {
             $queryParams[] = $itemSetId;
-            $queryTypes[] = \PDO::PARAM_INT;
+            $queryTypes[] = ParameterType::INTEGER;
         }
         if ($resourceClassId) {
             $queryParams[] = $resourceClassId;
-            $queryTypes[] = \PDO::PARAM_INT;
+            $queryTypes[] = ParameterType::INTEGER;
         }
         $sql = sprintf('SELECT COUNT(DISTINCT item.id) AS count, value.value_resource_id, %s
             FROM mapping_feature
@@ -436,7 +437,7 @@ class MapGroups extends AbstractMap
             $resourceClassId ? 'AND resource.resource_class_id = ?' : ''
         );
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
@@ -472,14 +473,14 @@ class MapGroups extends AbstractMap
         $resourceClassId = $data['groups']['filter_data']['resource_class_id'];
 
         $queryParams = [$propertyIds, $siteId];
-        $queryTypes = [Connection::PARAM_INT_ARRAY, \PDO::PARAM_INT];
+        $queryTypes = [Connection::PARAM_INT_ARRAY, ParameterType::INTEGER];
         if ($itemSetId) {
             $queryParams[] = $itemSetId;
-            $queryTypes[] = \PDO::PARAM_INT;
+            $queryTypes[] = ParameterType::INTEGER;
         }
         if ($resourceClassId) {
             $queryParams[] = $resourceClassId;
-            $queryTypes[] = \PDO::PARAM_INT;
+            $queryTypes[] = ParameterType::INTEGER;
         }
         $sql = sprintf('SELECT COUNT(DISTINCT item.id) AS count, value.property_id, %s
             FROM mapping_feature
@@ -501,7 +502,7 @@ class MapGroups extends AbstractMap
             $resourceClassId ? 'AND resource.resource_class_id = ?' : ''
         );
 
-        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAll();
+        $results = $this->connection->executeQuery($sql, $queryParams, $queryTypes)->fetchAllAssociative();
         $groupsData = [];
         foreach ($results as $result) {
             $groupsData[] = [
